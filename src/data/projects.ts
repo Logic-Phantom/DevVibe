@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-11-26 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-01 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'building' | 'live' | 'archived';
@@ -231,11 +231,24 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '여러 GitHub 저장소와 자동화 작업을 한곳에서 감시·운영하고, 매일 오전 8시(한국 시간) 카카오톡 나와의 채팅으로 운영 보고서를 보내는 개인용 관제 시스템입니다.',
-    facts: ['GitHub Actions 실행 폴링', '테스트 84개 · E2E 3개'],
+    facts: ['GitHub Actions 실행 폴링', '이상 징후 감지 · 장애 분석 · 복구 Runbook', '테스트 131개 · E2E 9개'],
     stack: ['React 19', 'Cloudflare Workers', 'D1'],
     status: 'building',
     statusNote: '개인 운영 중 · 정기 보고서 수신 확인 전',
     icon: true,
+  },
+  {
+    id: 'issueflow',
+    repo: 'IssueFlow-',
+    name: 'IssueFlow',
+    kind: 'Threads 콘텐츠 자동 게시',
+    platform: '웹',
+    summary:
+      '사회 이슈를 매일 한 건 골라 텍스트·이미지·카드뉴스·세로 영상으로 만들고, 품질·정책 검사를 통과한 것만 Threads 공식 API로 게시합니다. GitHub Actions에서 돌아가며 무료 한도 안에서만 씁니다.',
+    facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 109개', '실제 게시 기본 OFF'],
+    stack: ['Python', 'FastAPI', 'GitHub Actions'],
+    status: 'building',
+    statusNote: 'Threads 실제 게시 미검증',
   },
   {
     id: 'autodesk',
