@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-01 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-02 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'building' | 'live' | 'archived';
@@ -118,6 +118,20 @@ export const released: Project[] = [
 ];
 
 export const building: Project[] = [
+  {
+    id: 'careercompass',
+    repo: 'CareerCompass',
+    name: 'AI직업팔자',
+    kind: '커리어 분석',
+    platform: '토스 미니앱',
+    summary:
+      '내 직무의 실제 업무와 비중을 입력하면 AI 업무 노출도, 추천 직업 TOP 5, 1개월~3년 로드맵을 보여 주고 A4 PDF 결과서와 공유 이미지로 저장합니다.',
+    facts: ['입력·결과는 기기에만 저장', '테스트 17개', '웹 · PWA · 토스 인앱 지원'],
+    stack: ['React 19', 'Vite', '앱인토스 SDK'],
+    status: 'building',
+    statusNote: '토스 검토 요청 전',
+    icon: true,
+  },
   {
     id: 'ourshare',
     repo: 'OurShare',
@@ -245,7 +259,7 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '사회 이슈를 매일 한 건 골라 텍스트·이미지·카드뉴스·세로 영상으로 만들고, 품질·정책 검사를 통과한 것만 Threads 공식 API로 게시합니다. GitHub Actions에서 돌아가며 무료 한도 안에서만 씁니다.',
-    facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 109개', '실제 게시 기본 OFF'],
+    facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 115개', '실제 게시 기본 OFF'],
     stack: ['Python', 'FastAPI', 'GitHub Actions'],
     status: 'building',
     statusNote: 'Threads 실제 게시 미검증',
