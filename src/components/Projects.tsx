@@ -1,45 +1,55 @@
-/* eslint-disable @next/next/no-img-element */
-import { building, earlier, released, repoUrl, STATUS_LABEL, type Project } from '@/data/projects';
+import { building, earlier, released, repoUrl, type Project } from '@/data/projects';
+import { StageBar } from './Charts';
+import { AppIcon, Brand, Line } from './Icons';
+
+// 자동화는 위 섹션에서 보여 주므로 여기서는 뺍니다.
+const apps = building.filter((p) => !p.automation);
+const review = apps.filter((p) => p.status === 'review');
+const making = apps.filter((p) => p.status !== 'review');
+const past = earlier.filter((p) => !p.automation);
 
 const dot: Record<Project['status'], string> = {
   released: 'bg-ok',
   live: 'bg-ok',
-  building: 'bg-wait',
+  review: 'bg-wait',
+  building: 'bg-faint',
   archived: 'bg-faint',
 };
 
-function Icon({ p, size = 'h-14 w-14' }: { p: Project; size?: string }) {
-  if (!p.icon) {
-    return (
-      <span className={`app-icon ${size} flex items-center justify-center bg-sunk font-mono text-sm text-muted`}>
-        {p.name.slice(0, 1)}
-      </span>
-    );
-  }
-  return <img src={`/apps/${p.id}.webp`} alt="" width={56} height={56} loading="lazy" className={`app-icon ${size}`} />;
-}
-
 function Status({ p }: { p: Project }) {
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-xs text-muted">
+    <span className="inline-flex items-center gap-2 text-sm text-muted">
       <span className={`h-1.5 w-1.5 rounded-full ${dot[p.status]}`} aria-hidden />
-      {p.statusNote || STATUS_LABEL[p.status]}
+      {p.statusNote.startsWith('Google Play') && <Brand name="googleplay" className="h-3.5 w-3.5" />}
+      {p.statusNote}
     </span>
   );
 }
 
-function Links({ p }: { p: Project }) {
+function Rows({ items }: { items: Project[] }) {
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-      <a href={repoUrl(p.repo)} target="_blank" rel="noopener noreferrer" className="link text-muted">
-        GitHub ↗
-      </a>
-      {p.link && (
-        <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="link text-muted">
-          {p.link.label} ↗
-        </a>
-      )}
-    </div>
+    <ul className="mt-5 border-t border-line">
+      {items.map((p) => (
+        <li key={p.id} id={`app-${p.id}`} className="scroll-mt-24 border-b border-line">
+          <a href={p.link?.href ?? repoUrl(p.repo)} target="_blank" rel="noopener noreferrer" className="row row-link">
+            <AppIcon id={p.id} name={p.name} icon={p.icon} />
+            <div className="min-w-0">
+              <p className="flex items-center gap-1.5 font-semibold">
+                {p.name}
+                <Line name="arrow-up-right" className="h-3.5 w-3.5 text-faint" />
+              </p>
+              <p className="text-sm text-muted">
+                {p.kind} · {p.platform}
+              </p>
+            </div>
+            <p className="col-span-2 text-sm leading-relaxed text-muted md:col-span-1">{p.summary}</p>
+            <div className="col-span-2 md:col-span-1 md:text-right">
+              <Status p={p} />
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -47,113 +57,76 @@ export default function Projects() {
   return (
     <section id="work" className="section">
       <div className="wrap">
-        <div className="grid gap-6 md:grid-cols-[1fr_1.3fr] md:items-end">
-          <h2 className="h2">작업</h2>
-          <p className="max-w-xl text-muted md:justify-self-end">
-            2026년 가을에 토스 미니앱 다섯 개와 Android 앱 하나를 출시했고, 모바일 앱 일곱 개, 토스 미니앱 하나, 게임 하나,
-            개인용 관제 웹 하나, Threads 자동 게시 시스템 하나, Facebook 카드뉴스 예약 시스템 하나, 데스크톱 앱 둘을 만들고 있습니다. 설명과 숫자는 각 저장소 README를 따릅니다.
-          </p>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
+          <div>
+            <h2 className="h2">앱</h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+              지금 출시한 앱은 토스 미니앱 {released.length}개입니다. Google Play 앱은 아직 출시 전입니다.
+            </p>
+          </div>
+          <StageBar
+            parts={[
+              { label: '토스 출시', value: released.length, tone: 'bg-data', text: 'text-data-ink' },
+              { label: 'Google Play 검토 중', value: review.length, tone: 'bg-wait', text: 'text-wait-ink' },
+              { label: '개발·테스트 중', value: making.length, tone: 'bg-line-strong', text: 'text-ink' },
+            ]}
+          />
         </div>
 
-        {/* 출시 */}
-        <div className="mt-16 flex items-baseline justify-between">
-          <h3 className="eyebrow">출시 · {released.length}</h3>
-        </div>
-        <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <h3 className="mt-16 text-xl font-semibold">출시</h3>
+        <ul className="mt-5 grid gap-x-12 md:grid-cols-2">
           {released.map((p) => (
-            <li key={p.id} id={`app-${p.id}`} className="scroll-mt-24">
-              <article className="card flex h-full flex-col p-6">
-                <div className="flex items-start gap-4">
-                  <Icon p={p} />
-                  <div className="min-w-0 pt-1">
-                    <h4 className="text-xl font-semibold tracking-[-0.025em]">{p.name}</h4>
-                    <p className="mt-0.5 text-sm text-faint">{p.kind}</p>
+            <li key={p.id} id={`app-${p.id}`} className="scroll-mt-24 border-t border-line py-8">
+              <article className="flex h-full flex-col">
+                <div className="flex items-center gap-4">
+                  <AppIcon id={p.id} name={p.name} icon={p.icon} size="h-14 w-14" />
+                  <div className="min-w-0">
+                    <h4 className="text-lg font-semibold">{p.name}</h4>
+                    <p className="text-sm text-muted">{p.kind}</p>
                   </div>
                 </div>
-                <div className="mt-5 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-medium text-bg">{p.platform}</span>
+                <div className="mt-4">
                   <Status p={p} />
                 </div>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted">{p.summary}</p>
-                <ul className="mb-6 mt-4 space-y-1 text-[13px] text-muted">
-                  {p.facts.map((f) => (
-                    <li key={f} className="before:mr-2 before:text-faint before:content-['—']">
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-line pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {p.stack.map((s) => (
-                      <span key={s} className="tag">
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                  <Links p={p} />
+                <p className="mt-2 leading-relaxed text-muted">{p.summary}</p>
+                <p className="mb-5 mt-3 text-sm text-muted">{p.facts.join(' · ')}</p>
+                <div className="mt-auto flex flex-wrap items-baseline justify-between gap-3">
+                  <span className="text-sm text-faint">{p.stack.join(' · ')}</span>
+                  <a
+                    href={repoUrl(p.repo)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link inline-flex items-center gap-1.5 text-sm"
+                  >
+                    <Brand name="github" className="h-3.5 w-3.5" /> GitHub
+                  </a>
                 </div>
               </article>
             </li>
           ))}
         </ul>
 
-        {/* 개발 중 */}
-        <h3 className="eyebrow mt-20">개발 중 · {building.length}</h3>
-        <ul className="mt-5 border-t border-line">
-          {building.map((p) => (
-            <li key={p.id}>
-              <a
-                href={repoUrl(p.repo)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-b border-line py-5 transition-colors hover:bg-surface md:grid-cols-[auto_14rem_1fr_auto] md:items-center md:gap-x-8 md:px-3"
-              >
-                <Icon p={p} size="h-11 w-11" />
-                <div className="min-w-0">
-                  <p className="font-semibold group-hover:text-accent">{p.name}</p>
-                  <p className="text-xs text-faint">
-                    {p.kind} · {p.platform}
-                  </p>
-                </div>
-                <p className="col-span-2 text-sm leading-relaxed text-muted md:col-span-1">{p.summary}</p>
-                <div className="col-span-2 md:col-span-1 md:text-right">
-                  <Status p={p} />
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {review.length > 0 && (
+          <>
+            <h3 className="mt-14 text-xl font-semibold">Google Play 검토 중</h3>
+            <Rows items={review} />
+          </>
+        )}
 
-        {/* 이전 작업 */}
-        <div className="mt-20">
-          <div>
-            <h3 className="eyebrow">이전 작업</h3>
-            <ul className="mt-5 border-t border-line">
-              {earlier.map((p) => (
-                <li key={p.id} className="flex flex-col gap-2 border-b border-line py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                  <div>
-                    <p className="font-semibold">
-                      {p.name} <span className="ml-1 text-sm font-normal text-faint">{p.kind}</span>
-                    </p>
-                    <p className="mt-1 text-sm text-muted">{p.summary}</p>
-                  </div>
-                  <div className="shrink-0">
-                    <Links p={p} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <h3 className="mt-14 text-xl font-semibold">개발·테스트 중</h3>
+        <Rows items={making} />
 
-          <a
-            href="https://github.com/Logic-Phantom?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost mt-10 w-full sm:w-auto"
-          >
-            전체 저장소 보기 ↗
-          </a>
-        </div>
+        <h3 className="mt-14 text-xl font-semibold">이전 작업</h3>
+        <Rows items={past} />
+
+        <a
+          href="https://github.com/Logic-Phantom?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost mt-10 w-full sm:w-auto"
+        >
+          <Brand name="github" /> 전체 저장소 보기
+        </a>
       </div>
     </section>
   );

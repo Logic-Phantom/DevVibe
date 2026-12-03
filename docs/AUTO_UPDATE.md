@@ -35,9 +35,13 @@
 - `building` → `released`로 올리는 것은 README에 “출시됨”, “출시(날짜)”, “현재 출시됨”처럼 출시가 끝났다는 말이 있을 때만 합니다.
   “검토 요청”, “출시 준비”, “비공개 테스트”는 출시가 아닙니다.
 - 출시 날짜가 README에 있으면 `statusNote`를 `YYYY-MM-DD 출시`로, 없으면 기존 값을 그대로 둡니다.
+- **Google Play 앱은 저장소 주인이 출시를 확인해 주기 전까지 `released`로 올리지 않습니다.** README에 출시라고 적혀 있어도 같습니다.
+  킵온·우리몫·컷픽은 2026-12-03에 주인이 “검토 중”이라고 확인했습니다. README가 테스트 단계로 남아 있어도 `review`를 `building`으로 내리지 않습니다. 지금 출시한 앱은 토스 미니앱뿐입니다.
+- 스토어 검토 중인 앱은 `building` 배열에 두고 `status: 'review'`로 적습니다.
+- 자동화 저장소에는 `automation: true`를 붙입니다. 붙은 항목은 앱 목록 대신 자동화 섹션에 나옵니다. 기존 표시는 지우지 않습니다.
 - 새 저장소는 출시 증거가 없으면 `building`에 추가합니다.
-- 히어로와 작업 섹션의 개수 문구(“토스 미니앱 다섯 개” 등)가 바뀌면 `src/components/Projects.tsx` 소개 문장과
-  `src/app/layout.tsx`의 `description`도 맞춰 고칩니다.
+- 화면과 메타데이터의 개수는 `projects.ts`에서 자동으로 계산하므로 따로 고치지 않습니다.
+- `src/data/automations.ts`와 `src/data/automation-stats.json`은 매일 갱신 대상이 아닙니다(비공개 저장소 내용이라 클라우드에서 읽을 수 없음).
 
 ## 아이콘
 

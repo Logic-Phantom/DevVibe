@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Brand, Line } from './Icons';
 
 const nav = [
-  { href: '#work', label: '작업' },
+  { href: '#automation', label: '자동화' },
+  { href: '#work', label: '앱' },
   { href: '#about', label: '일하는 방식' },
   { href: '#stack', label: '스택' },
   { href: '#contact', label: '연락' },
@@ -33,9 +35,7 @@ export default function Header() {
       aria-label={dark ? '밝은 화면으로' : '어두운 화면으로'}
       className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
     >
-      <span aria-hidden className="relative block h-4 w-4 overflow-hidden rounded-full border border-current">
-        <span className={`absolute inset-y-0 right-0 bg-current transition-[width] duration-200 ${dark ? 'w-full' : 'w-1/2'}`} />
-      </span>
+      <Line name={dark ? 'sun' : 'moon'} className="h-5 w-5" />
     </button>
   );
 
@@ -62,7 +62,7 @@ export default function Header() {
       <div className="wrap flex h-16 items-center justify-between">
         <a href="#top" className="flex items-baseline gap-2" onClick={() => setOpen(false)}>
           <span className="text-[15px] font-bold tracking-[-0.02em]">임채명</span>
-          <span className="font-mono text-xs text-faint">Forest_LIM</span>
+          <span className="text-xs text-faint">Forest_LIM</span>
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="주요 메뉴">
@@ -75,9 +75,9 @@ export default function Header() {
             href="https://github.com/Logic-Phantom"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-muted transition-colors hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
           >
-            GitHub ↗
+            <Brand name="github" /> GitHub
           </a>
           <span className="-ml-4">{themeButton}</span>
         </nav>
@@ -125,9 +125,9 @@ export default function Header() {
               href="https://github.com/Logic-Phantom"
               target="_blank"
               rel="noopener noreferrer"
-              className="py-5 font-mono text-sm text-muted"
+              className="flex items-center gap-2 py-5 text-sm text-muted"
             >
-              GitHub ↗
+              <Brand name="github" /> GitHub
             </a>
           </nav>
         </div>

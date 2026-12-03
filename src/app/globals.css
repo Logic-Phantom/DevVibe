@@ -2,22 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 색은 여기서만 정합니다. 기본은 밝은 종이 톤, 헤더 버튼으로 어두운 화면을 고를 수 있습니다.
-   강조색(accent)은 주 버튼과 링크에만 씁니다. */
+/* 색은 여기서만 정합니다. 기본은 흰 바탕, 헤더 버튼으로 어두운 화면을 고를 수 있습니다.
+   파랑(data)은 차트에만, 강조(accent)는 주 버튼에 씁니다. */
 :root {
-  --bg: #f4f2ec;
-  --surface: #fbfaf7;
-  --sunk: #ebe8e0;
-  --line: #dedad0;
-  --line-strong: #c9c4b8;
-  --ink: #17181b;
-  --muted: #565a62;
-  --faint: #8a8d93;
-  --accent: #2348d8;
-  --accent-hover: #1a3ab8;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --sunk: #f1f1f0;
+  --line: #e6e6e4;
+  --line-strong: #c8c8c5;
+  --ink: #161616;
+  --muted: #5c5c5a;
+  --faint: #737371;
+  --accent: #161616;
+  --accent-hover: #3a3a39;
   --accent-ink: #ffffff;
   --ok: #1f8a4c;
-  --wait: #b7791f;
+  --wait: #e0a634;
+  --data: #2563c9; /* 차트 */
+  --data-ink: #ffffff;
+  --fail: #d9573f; /* 차트의 실패 */
+  --wait-ink: #161616;
   --danger: #b42318; /* 오류 글자·테두리(배경 대비 4.5:1 이상) */
   --danger-soft: #fbeae8;
   --danger-line: #e9b8b2;
@@ -25,19 +29,23 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #111214;
-  --surface: #18191c;
-  --sunk: #0c0d0e;
-  --line: #2a2c30;
-  --line-strong: #3b3e44;
-  --ink: #ecebe7;
-  --muted: #a3a49f;
-  --faint: #6e7074;
-  --accent: #8aa6ff;
-  --accent-hover: #a9bdff;
-  --accent-ink: #0b1230;
+  --bg: #121212;
+  --surface: #121212;
+  --sunk: #242424;
+  --line: #2c2c2c;
+  --line-strong: #4a4a48;
+  --ink: #f0f0ee;
+  --muted: #a8a8a5;
+  --faint: #888886;
+  --accent: #f0f0ee;
+  --accent-hover: #d4d4d2;
+  --accent-ink: #161616;
   --ok: #6fcf97;
-  --wait: #e5b567;
+  --wait: #d9a441;
+  --data: #4c86e0;
+  --data-ink: #121212;
+  --fail: #e0705a;
+  --wait-ink: #161616;
   --danger: #ff9b8f;
   --danger-soft: #2a1715;
   --danger-line: #6b2c26;
@@ -76,11 +84,7 @@
   }
 
   .section {
-    @apply border-t border-line py-24 md:py-32;
-  }
-
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.08em] text-muted;
+    @apply border-t border-line py-20 md:py-28;
   }
 
   .h2 {
@@ -101,7 +105,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-[transform,background-color,border-color] duration-150 active:translate-y-px;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-[transform,background-color,border-color] duration-150 active:translate-y-px;
   }
   .btn-primary {
     @apply btn bg-accent text-accent-ink hover:bg-accent-hover;
@@ -110,25 +114,34 @@
     @apply btn border border-line-strong text-ink hover:border-ink;
   }
 
-  .tag {
-    @apply rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-muted;
+  .row {
+    @apply grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 py-5 md:grid-cols-[auto_12rem_1fr_11rem] md:items-center md:gap-x-6;
   }
-
-  .card {
-    @apply rounded-2xl border border-line bg-surface transition-[transform,border-color,box-shadow] duration-200;
-  }
-  .card-link:hover {
-    @apply -translate-y-0.5 border-line-strong;
-    box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.35);
+  .row-link {
+    @apply transition-colors hover:bg-sunk;
   }
 
   .app-icon {
-    @apply shrink-0 overflow-hidden rounded-[22%] border border-line bg-white;
+    @apply shrink-0 overflow-hidden rounded-[22%] border border-line;
   }
 
   .field {
-    @apply w-full rounded-xl border border-line bg-bg px-3.5 py-3 text-sm text-ink placeholder:text-faint transition-colors focus:border-ink;
+    @apply w-full rounded-lg border border-line-strong bg-bg px-3.5 py-3 text-sm text-ink placeholder:text-faint transition-colors focus:border-ink;
   }
+}
+
+/* 차트 설명 풍선 */
+.tip {
+  @apply pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-xs text-bg;
+}
+.tip-start {
+  @apply left-0 translate-x-0;
+}
+.tip-end {
+  @apply left-auto right-0 translate-x-0;
+}
+.tip-host:hover > .tip {
+  display: block;
 }
 
 /* 첫 화면만 한 번 들어옵니다. 스크롤에 따라 움직이는 것은 없습니다. */

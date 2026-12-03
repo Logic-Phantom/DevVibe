@@ -1,7 +1,7 @@
 // 각 저장소 README(2026-12-03 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
-export type ProjectStatus = 'released' | 'building' | 'live' | 'archived';
+export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
 export type Platform = '토스 미니앱' | 'Google Play' | 'iOS · Android' | 'Android' | '데스크톱' | '웹' | '게임';
 
 export interface Project {
@@ -16,11 +16,13 @@ export interface Project {
   status: ProjectStatus;
   statusNote: string;
   icon?: boolean;
+  automation?: boolean; // true면 앱 목록 대신 자동화 섹션에 나옵니다
   link?: { href: string; label: string };
 }
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
   released: '출시',
+  review: '스토어 검토 중',
   building: '개발 중',
   live: '운영 중',
   archived: '이전 작업',
@@ -100,6 +102,9 @@ export const released: Project[] = [
     statusNote: '2026-11 출시',
     icon: true,
   },
+];
+
+export const building: Project[] = [
   {
     id: 'keepon',
     repo: 'KeepOn',
@@ -110,14 +115,11 @@ export const released: Project[] = [
       '다른 앱에서 공유한 링크·텍스트·문서에서 날짜·금액·쿠폰 코드를 후보로 찾아 주고, 사용자가 확인한 날짜로만 알림을 만듭니다.',
     facts: ['한국어 날짜·금액 규칙 추출', 'SQLite 로컬 저장', '로그인·서버 없음'],
     stack: ['React Native', 'Expo Router', 'SQLite'],
-    status: 'released',
-    statusNote: 'Google Play 출시',
+    status: 'review',
+    statusNote: 'Google Play 검토 중',
     icon: true,
     link: { href: 'https://logic-phantom.github.io/KeepOn/', label: '소개 페이지' },
   },
-];
-
-export const building: Project[] = [
   {
     id: 'careercompass',
     repo: 'CareerCompass',
@@ -139,10 +141,10 @@ export const building: Project[] = [
     kind: '집안일 분담',
     platform: 'iOS · Android',
     summary: '주간 집안일을 정하고 서로 정한 비율에 맞춰 담당자를 나눕니다. 여러 휴대폰 공유는 선택입니다.',
-    facts: ['Play 비공개 테스트 트랙 업로드', '서버 RLS 테스트 15개'],
+    facts: ['서버 RLS 테스트 15개'],
     stack: ['React Native', 'Expo', 'SQLite', 'Supabase'],
-    status: 'building',
-    statusNote: 'Play 비공개 테스트 준비',
+    status: 'review',
+    statusNote: 'Google Play 검토 중',
     icon: true,
   },
   {
@@ -154,8 +156,8 @@ export const building: Project[] = [
     summary: '고른 사진만 기기 안에서 분석해 인스타그램 캐러셀·스토리, 카카오톡 프로필용 후보를 근거와 함께 추천합니다.',
     facts: ['테스트 146개', 'Supabase RLS 테스트 13개'],
     stack: ['React Native', 'Expo', 'Supabase'],
-    status: 'building',
-    statusNote: '지인 대상 테스트',
+    status: 'review',
+    statusNote: 'Google Play 검토 중',
     icon: true,
   },
   {
@@ -236,6 +238,7 @@ export const building: Project[] = [
     stack: ['React Native', 'Expo', 'Kotlin', 'SQLite'],
     status: 'building',
     statusNote: '실기기 QA 전',
+    icon: true,
   },
   {
     id: 'automatehq',
@@ -249,6 +252,7 @@ export const building: Project[] = [
     stack: ['React 19', 'Cloudflare Workers', 'D1'],
     status: 'building',
     statusNote: '개인 운영 중 · 정기 보고서 수신 확인 전',
+    automation: true,
     icon: true,
   },
   {
@@ -259,10 +263,11 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '사회 이슈를 매일 한 건 골라 텍스트·이미지·카드뉴스·세로 영상으로 만들고, 품질·정책 검사를 통과한 것만 Threads 공식 API로 게시합니다. GitHub Actions에서 돌아가며 무료 한도 안에서만 씁니다.',
-    facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 115개', '실제 게시 기본 OFF'],
+    facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 115개', '텍스트·이미지·카드뉴스·영상 4개 형식 게시 확인'],
     stack: ['Python', 'FastAPI', 'GitHub Actions'],
-    status: 'building',
-    statusNote: 'Threads 실제 게시 미검증',
+    status: 'live',
+    statusNote: '매일 07:00 자동 게시 중',
+    automation: true,
   },
   {
     id: 'haru-discovery',
@@ -276,6 +281,7 @@ export const building: Project[] = [
     stack: ['Python', 'Playwright', 'GitHub Actions'],
     status: 'building',
     statusNote: '예약 글 07:00 게시 미확인',
+    automation: true,
   },
   {
     id: 'autodesk',
@@ -289,6 +295,7 @@ export const building: Project[] = [
     stack: ['Tauri 2', 'React 19', 'Rust'],
     status: 'building',
     statusNote: 'v0.4.1 · macOS 미검증',
+    automation: true,
     icon: true,
   },
   {
@@ -303,6 +310,7 @@ export const building: Project[] = [
     stack: ['Electron', 'React', 'TypeScript'],
     status: 'building',
     statusNote: 'macOS 운영 중 · Windows 미검증',
+    automation: true,
   },
 ];
 
@@ -313,11 +321,12 @@ export const earlier: Project[] = [
     name: 'TechLog',
     kind: '기술 블로그',
     platform: '웹',
-    summary: 'Gatsby로 만든 개인 기술 블로그. RSS, 사이트맵, 공개 조회수, 관련 글 추천.',
-    facts: [],
-    stack: ['Gatsby', 'React'],
+    summary: '매일 12:17(한국시간)에 글과 썸네일을 만들고 품질 검사를 거쳐 발행하는 Gatsby 기술 블로그. RSS, 사이트맵, 공개 조회수도 갖췄습니다.',
+    facts: ['썸네일 레이아웃 5종 × 테마 6종 순환', '실패하면 당일 재시도', '발행 전 품질·SEO 검증'],
+    stack: ['Python', 'Gemini', 'Gatsby'],
     status: 'live',
     statusNote: '운영 중',
+    automation: true,
     link: { href: 'https://logic-phantom.github.io/', label: 'logic-phantom.github.io' },
   },
   {
@@ -344,6 +353,7 @@ export const earlier: Project[] = [
     stack: ['Flutter', 'Dart'],
     status: 'archived',
     statusNote: '2025',
+    icon: true,
   },
 ];
 

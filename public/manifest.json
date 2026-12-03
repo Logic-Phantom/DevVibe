@@ -1,11 +1,11 @@
 {
   "name": "임채명 포트폴리오",
   "short_name": "임채명",
-  "description": "풀스택 개발자 임채명(Forest_LIM)의 포트폴리오",
+  "description": "AI를 활용하는 개발자 임채명의 포트폴리오",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f2ec",
-  "theme_color": "#f4f2ec",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "ko",
@@ -29,8 +29,8 @@
   ],
   "shortcuts": [
     {
-      "name": "작업",
-      "short_name": "작업",
+      "name": "앱",
+      "short_name": "앱",
       "url": "/#work"
     },
     {

@@ -1,24 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans_KR, IBM_Plex_Mono } from 'next/font/google';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import { released } from '@/data/projects';
 import './globals.css';
 
-const sans = IBM_Plex_Sans_KR({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const mono = IBM_Plex_Mono({
-  weight: ['400', '500'],
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
-const title = '임채명 — 풀스택 개발자';
-const description =
-  '풀스택 개발자 임채명(Forest_LIM)의 포트폴리오. TypeScript·React Native·Next.js로 토스 미니앱 5개와 Android 앱을 출시했습니다.';
+const title = '임채명 — AI를 활용하는 개발자';
+const description = `AI를 활용하는 개발자 임채명의 포트폴리오. 콘텐츠 제작부터 플랫폼 게시까지 자동화하고, 토스 미니앱 ${released.length}개를 출시했습니다.`;
 
 export const metadata: Metadata = {
   title,
@@ -40,8 +26,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f2ec' },
-    { media: '(prefers-color-scheme: dark)', color: '#111214' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#121212' },
   ],
 };
 
@@ -69,7 +55,7 @@ if ('serviceWorker' in navigator) {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: swScript }} />

@@ -1,19 +1,20 @@
 'use client';
 
 import { useState } from 'react';
+import { Brand, Line } from './Icons';
 
 const EMAIL = 'dlacoaud92@naver.com';
 const empty = { name: '', email: '', subject: '', message: '' };
 
 const channels = [
-  { label: '이메일', value: EMAIL, href: `mailto:${EMAIL}` },
-  { label: 'GitHub', value: 'Logic-Phantom', href: 'https://github.com/Logic-Phantom' },
+  { icon: 'mail', label: '이메일', value: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: 'github', label: 'GitHub', value: 'Logic-Phantom', href: 'https://github.com/Logic-Phantom' },
   {
-    label: 'LinkedIn',
+    icon: 'linkedin', label: 'LinkedIn',
     value: '임채명',
     href: 'https://www.linkedin.com/in/%EC%B1%84%EB%AA%85-%EC%9E%84-a8b456379/',
   },
-  { label: '블로그', value: 'logic-phantom.github.io', href: 'https://logic-phantom.github.io/' },
+  { icon: 'rss', label: '블로그', value: 'logic-phantom.github.io', href: 'https://logic-phantom.github.io/' },
 ];
 
 export default function Contact() {
@@ -52,12 +53,15 @@ export default function Contact() {
         <div>
           <h2 className="h2">연락</h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted">
-            채용, 외주, 앱인토스 미니앱 협업 제안 모두 반갑습니다. 이메일이 가장 빨리 닿습니다.
+            채용, 외주, 자동화와 앱인토스 미니앱 협업 제안 모두 반갑습니다. 이메일이 가장 빨리 닿습니다.
           </p>
           <dl className="mt-10 border-t border-line">
             {channels.map((c) => (
               <div key={c.label} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
-                <dt className="eyebrow">{c.label}</dt>
+                <dt className="flex shrink-0 items-center gap-2.5 text-sm text-muted">
+                  {c.icon === 'mail' ? <Line name="mail" /> : <Brand name={c.icon} />}
+                  {c.label}
+                </dt>
                 <dd className="min-w-0 truncate">
                   <a
                     href={c.href}
@@ -73,7 +77,7 @@ export default function Contact() {
           </dl>
         </div>
 
-        <div className="card p-6 md:p-8">
+        <div>
           {state === 'sent' ? (
             <div className="flex min-h-[22rem] flex-col justify-center" role="status">
               <p className="text-xl font-medium">메시지를 받았습니다.</p>

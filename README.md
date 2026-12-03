@@ -1,15 +1,17 @@
 # DevVibe — 임채명(Forest_LIM) 포트폴리오
 
-풀스택 개발자 임채명의 포트폴리오입니다. 토스 미니앱 5개와 Google Play 앱 1개를 출시했습니다.
+AI를 활용하는 개발자 임채명의 포트폴리오입니다. 자동화 작업과 앱을 소개합니다. 지금 출시한 앱은 토스 미니앱 5개이고, Google Play 앱은 검토 중입니다.
 
 - 배포: https://dev-vibe.vercel.app
 - 스택: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3
-- 폰트: IBM Plex Sans KR + IBM Plex Mono (`next/font/google`)
+- 폰트: Pretendard Variable (`pretendard` 패키지, 화면에 쓰인 글자만 나눠 받음)
+- 아이콘: Simple Icons(CC0)와 Lucide(ISC)의 경로를 `src/components/icon-paths.ts`에 옮겨 씀
 
 ## 동작 방식
 
-- 페이지는 빌드할 때 정적으로 만들어집니다. 내용은 모두 `src/data/projects.ts`에서 옵니다.
+- 페이지는 빌드할 때 정적으로 만들어집니다. 앱과 공개 자동화 내용은 `src/data/projects.ts`, 비공개 자동화는 `src/data/automations.ts`, 차트 숫자는 `src/data/automation-stats.json`에서 옵니다.
 - 매일 한 번 클라우드 에이전트(Claude Code 루틴)가 GitHub 저장소 README를 읽고 `projects.ts`를 갱신해 `master`에 푸시하면 Vercel이 다시 배포합니다. 규칙은 [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md).
+- 차트는 저장된 기록을 보여 줍니다. 새 숫자로 바꾸려면 `gh`에 로그인한 PC에서 `node scripts/update-automation-stats.mjs`를 실행하고 커밋합니다. 어제까지 30일을 셉니다.
 - 프로젝트 소개 문구는 각 저장소 README에서 옮겨 `src/data/projects.ts`에 둡니다. 앱 아이콘은 각 저장소의 아이콘을 160px WebP로 줄여 `public/apps/<id>.webp`에 둡니다.
 - 기본은 밝은 화면이고, 헤더 버튼으로 어두운 화면을 고를 수 있습니다(`localStorage.theme`, `<html data-theme="dark">`).
 - 연락 폼은 `/api/contact`(nodemailer)로 메일을 보냅니다. `NAVER_APP_PASSWORD`(필요하면 `NAVER_USER`) 환경 변수가 필요합니다.
@@ -26,14 +28,21 @@ src/
 │   └── api/contact/route.ts
 ├── components/
 │   ├── Header.tsx          # 고정 헤더, 모바일 전체 화면 메뉴 (client)
-│   ├── Hero.tsx            # 첫 화면: 소개, 기술 키워드, 출시한 앱 아이콘
-│   ├── Projects.tsx        # 출시·심사 / 개발 중 / 이전 작업
+│   ├── Hero.tsx            # 첫 화면: 소개, 핵심 숫자, 하루 일정
+│   ├── Automation.tsx      # 대표 자동화, 차트, 자동화 목록
+│   ├── Charts.tsx          # 게시 기록, 실행 결과, 하루 일정, 앱 단계 차트
+│   ├── Icons.tsx           # 로고·선 아이콘·앱 아이콘
+│   ├── Projects.tsx        # 앱: 출시 / Google Play 검토 중 / 개발 중 / 이전 작업
 │   ├── About.tsx           # 일하는 방식
 │   ├── Skills.tsx          # 스택과 실제 쓰는 저장소
 │   ├── Contact.tsx         # 연락처 + 메일 폼 (client)
 │   └── Footer.tsx
-└── data/projects.ts        # 프로젝트 내용 — 내용을 바꿀 때는 여기만 고치면 됩니다
+└── data/
+    ├── projects.ts         # 앱·공개 자동화 — 매일 자동 갱신 대상
+    ├── automations.ts      # 비공개 자동화, 예약 시각
+    └── automation-stats.json # 차트 숫자(스크립트가 만듦)
 scripts/list-repos.mjs      # 저장소 목록 (API 없이 github.com 공개 페이지)
+scripts/update-automation-stats.mjs # 차트 숫자 갱신(gh 로그인 필요)
 scripts/fetch-icon.mjs      # 저장소 아이콘 → public/apps/<id>.webp
 docs/AUTO_UPDATE.md         # 매일 자동 갱신 규칙
 ```
@@ -42,9 +51,9 @@ docs/AUTO_UPDATE.md         # 매일 자동 갱신 규칙
 
 [taste-skill](https://github.com/Leonxlnx/taste-skill)의 규칙을 참고했습니다.
 
-- 색은 `globals.css`의 `:root`·`[data-theme=dark]` 토큰에서만 정합니다. 강조색(파랑)은 주 버튼과 링크에만 씁니다. 보라색·그라디언트 텍스트·글로우는 쓰지 않습니다.
-- 첫 화면만 한 번 들어오고(`data-enter`), 스크롤에 따라 움직이는 효과는 없습니다. 링크가 있는 카드만 2px 들립니다. `prefers-reduced-motion`이면 모든 움직임을 끕니다.
-- 숙련도 퍼센트, 꾸며 낸 숫자는 넣지 않습니다. 화면의 숫자는 모두 저장소 README에서 확인한 값입니다.
+- 색은 `globals.css`의 `:root`·`[data-theme=dark]` 토큰에서만 정합니다. 흑백을 기본으로 하고, 파랑은 차트에만 씁니다. 보라색·그라디언트 텍스트·글로우는 쓰지 않습니다.
+- 첫 화면만 한 번 들어오고(`data-enter`), 스크롤에 따라 움직이는 효과는 없습니다. 카드 대신 선과 여백으로 나눕니다. `prefers-reduced-motion`이면 모든 움직임을 끕니다.
+- 숙련도 퍼센트, 꾸며 낸 숫자는 넣지 않습니다. 화면의 숫자는 저장소 README와 실제 게시·실행 기록에서 확인한 값입니다.
 - 키보드 포커스는 모든 요소에서 강조색 테두리(`:focus-visible`)로 보입니다. 입력칸도 테두리를 지우지 않습니다.
 
 ## 실행
@@ -56,6 +65,15 @@ npm run build
 ```
 
 ## 작업 내역
+
+### 2026-12-03 — AI·자동화 중심 개편
+
+- 소개를 “풀스택 개발자”에서 “AI를 활용하는 개발자”로 바꾸고 자동화 섹션을 첫 순서로 추가
+- 기묘한 기록, 팩폭선배와 글 자동 게시, 카카오톡 브리핑, 운영·백업 도구를 자동화로 묶음
+- 차트 추가: 하루 일정, 날짜별 게시, GitHub Actions 실행, 앱 단계
+- 킵온(기존 “출시”)과 우리몫·컷픽을 “Google Play 검토 중”으로 바로잡음. IssueFlow는 실제 게시가 확인되어 상태를 고침
+- 흰 바탕, Pretendard, 선과 여백 중심의 화면으로 변경
+- 기존 매일 자동 갱신(`projects.ts`, 저장소 목록 스크립트)과 연락 폼 API는 유지
 
 ### 2026-11-16 — 디자인 점검(Impeccable·Hallmark 기준)
 
