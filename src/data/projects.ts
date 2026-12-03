@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-02 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-03 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'building' | 'live' | 'archived';
@@ -263,6 +263,19 @@ export const building: Project[] = [
     stack: ['Python', 'FastAPI', 'GitHub Actions'],
     status: 'building',
     statusNote: 'Threads 실제 게시 미검증',
+  },
+  {
+    id: 'haru-discovery',
+    repo: 'haru-discovery',
+    name: '하루발견',
+    kind: 'Facebook 카드뉴스 예약 게시',
+    platform: '웹',
+    summary:
+      '매일 아침 07:00(한국시간)에 카드뉴스 1개가 Facebook 프로필에 올라가도록 글과 카드를 여러 날 치 만들어 예약합니다. 글은 출처의 실제 문장에 묶어 두고, 유료 API는 쓰지 않습니다.',
+    facts: ['글 주제 25개 · 세계은행 데이터 주제 42개', '출처 근거 문장 재확인', '자동 시험 46개'],
+    stack: ['Python', 'Playwright', 'GitHub Actions'],
+    status: 'building',
+    statusNote: '예약 글 07:00 게시 미확인',
   },
   {
     id: 'autodesk',

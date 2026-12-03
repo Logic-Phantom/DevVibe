@@ -51,7 +51,7 @@ export default function Projects() {
           <h2 className="h2">작업</h2>
           <p className="max-w-xl text-muted md:justify-self-end">
             2026년 가을에 토스 미니앱 다섯 개와 Android 앱 하나를 출시했고, 모바일 앱 일곱 개, 토스 미니앱 하나, 게임 하나,
-            개인용 관제 웹 하나, Threads 자동 게시 시스템 하나, 데스크톱 앱 둘을 만들고 있습니다. 설명과 숫자는 각 저장소 README를 따릅니다.
+            개인용 관제 웹 하나, Threads 자동 게시 시스템 하나, Facebook 카드뉴스 예약 시스템 하나, 데스크톱 앱 둘을 만들고 있습니다. 설명과 숫자는 각 저장소 README를 따릅니다.
           </p>
         </div>
 
