@@ -1,6 +1,6 @@
 # DevVibe — 임채명(Forest_LIM) 포트폴리오
 
-AI를 활용하는 개발자 임채명의 포트폴리오입니다. 자동화 작업과 앱을 소개합니다. 지금 출시한 앱은 토스 미니앱 5개이고, Google Play 앱은 검토 중입니다.
+AI를 활용하는 개발자 임채명의 포트폴리오입니다. 자동화 작업과 앱을 소개합니다. 지금 출시한 앱은 토스 미니앱 6개이고, Google Play 앱은 검토 중입니다.
 
 - 배포: https://dev-vibe.vercel.app
 - 스택: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3
