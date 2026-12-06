@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-05 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-06 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -248,7 +248,7 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '여러 GitHub 저장소와 자동화 작업을 한곳에서 감시·운영하고, 매일 오전 8시(한국 시간) 카카오톡 나와의 채팅으로 운영 보고서를 보내는 개인용 관제 시스템입니다.',
-    facts: ['GitHub Actions 실행 폴링', '이상 징후 감지 · 장애 분석 · 복구 Runbook', '테스트 131개 · E2E 9개'],
+    facts: ['GitHub Actions 실행 폴링', '이상 징후 감지 · 장애 분석 · 복구 Runbook', '테스트 144개 · E2E 9개'],
     stack: ['React 19', 'Cloudflare Workers', 'D1'],
     status: 'building',
     statusNote: '개인 운영 중 · 정기 보고서 수신 확인 전',
@@ -306,7 +306,7 @@ export const building: Project[] = [
     platform: '데스크톱',
     summary:
       'GitHub와 일반 Git 원격 저장소를 매일 Google Drive에 백업하고, 다른 PC에서 Drive만으로 복원합니다. GitHub에서 브랜치를 지우거나 강제 푸시해도 Drive에는 과거 상태가 남습니다.',
-    facts: ['저장소 36개 첫 전체 백업', 'GitHub Actions 클라우드 백업', '테스트 49개'],
+    facts: ['저장소 36개 첫 전체 백업', 'GitHub Actions 클라우드 백업', '테스트 52개'],
     stack: ['Electron', 'React', 'TypeScript'],
     status: 'building',
     statusNote: 'macOS 운영 중 · Windows 미검증',
