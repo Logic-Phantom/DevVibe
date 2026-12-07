@@ -279,7 +279,8 @@ export default function Orbit({ bodies, rings }: { bodies: OrbitBody[]; rings: O
         const name = it.pl.b.name;
         const w = ctx.measureText(name).width;
         let lx = it.x + it.r + 6;
-        if (lx + w > W - 4) lx = it.x - it.r - 6 - w;
+        if (lx + w > W - 8) lx = it.x - it.r - 6 - w;
+        lx = Math.max(8, Math.min(W - 8 - w, lx));
         const box: [number, number, number, number] = [lx - 2, it.y - 8, lx + w + 2, it.y + 8];
         const overlaps = (p: [number, number, number, number]) =>
           box[0] < p[2] && box[2] > p[0] && box[1] < p[3] && box[3] > p[1];

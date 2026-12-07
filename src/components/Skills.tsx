@@ -18,7 +18,7 @@ const groups = [
     items: [
       { icon: 'typescript', name: 'TypeScript', where: '토스 미니앱, 모바일 앱, 웹' },
       { icon: 'expo', name: 'React Native · Expo', where: '킵온, 컷픽, 웨어로그, 우리몫' },
-      { icon: 'vite', name: '앱인토스 SDK · Vite', where: '내 차 어딨지?, 사이즈 어때?' },
+      { icon: 'vite', name: '앱인토스 SDK · Vite', where: '내 차 어딨지?, 사이즈 어때?, AI직업팔자' },
       { icon: 'nextdotjs', name: 'Next.js · React', where: '이 사이트, 모바일 청첩장' },
       { icon: 'tauri', name: 'Tauri · Rust', where: 'AutoDesk' },
     ],
