@@ -60,8 +60,78 @@ export const publishers: Publisher[] = [
       { icon: 'upload', label: '게시' },
       { icon: 'chart-no-axes-column', label: '성과 수집' },
     ],
-    facts: ['상황극·사건파일·A냐 B냐·미래 시뮬레이션 네 형식', '릴스 업로드에 실패하면 카드뉴스로 대체', '유료 API를 쓰지 않음'],
+    facts: ['상황극·사건파일·A냐 B냐·미래 시뮬레이션 네 형식', '릴스 업로드에 실패하면 카드뉴스로 대체'],
     stack: ['Python', 'Instagram API', 'FFmpeg', 'GitHub Actions'],
+  },
+  {
+    id: 'issueflow',
+    name: 'IssueFlow',
+    channel: 'Threads',
+    platform: 'threads',
+    time: '07:00',
+    summary:
+      '결혼·직장·세대·소비처럼 사람들이 토론할 만한 사회 이슈를 매일 하나 골라 글·이미지·카드뉴스·세로 영상 중 하나로 만들고, 품질·정책 검사를 통과한 것만 Threads에 올립니다.',
+    steps: [
+      { icon: 'search', label: '뉴스 흐름' },
+      { icon: 'chart-no-axes-column', label: '공식 통계' },
+      { icon: 'file-text', label: '글 작성' },
+      { icon: 'image', label: '카드·영상' },
+      { icon: 'shield-check', label: '정책 검사' },
+      { icon: 'upload', label: '게시' },
+      { icon: 'activity', label: '성과 수집' },
+    ],
+    facts: [
+      '숫자는 한국은행 ECOS 공식 통계만 쓰고, 출처 없는 수치는 막음',
+      '논쟁이 붙을 만한 날은 투표를 붙인 글로 게시',
+      '응답이 끊겨도 다시 보내지 않고 게시 상태를 조회해 중복 게시를 막음',
+    ],
+    stack: ['Python', 'Gemini', 'Threads API', 'GitHub Actions'],
+    link: { href: 'https://www.threads.com/@lim_loni', label: 'Threads 계정' },
+  },
+  {
+    id: 'haru-discovery',
+    name: '하루발견',
+    channel: 'Facebook',
+    platform: 'facebook',
+    time: '07:00',
+    summary:
+      '알아 두면 좋은 이야기와 세계은행 데이터를 카드뉴스로 만들어, 매일 아침 07:00에 Facebook에 올라가도록 한 달 치를 미리 예약합니다. 글은 출처의 실제 문장에 묶어 두어 사실을 지어낼 수 없습니다.',
+    steps: [
+      { icon: 'search', label: '주제 선정' },
+      { icon: 'file-text', label: '출처 재확인' },
+      { icon: 'chart-no-axes-column', label: '데이터 그래프' },
+      { icon: 'image', label: '카드 제작' },
+      { icon: 'shield-check', label: '자동 검사' },
+      { icon: 'clock', label: '예약' },
+      { icon: 'upload', label: '07:00 게시' },
+    ],
+    facts: [
+      '게시 전에 출처 페이지를 다시 열어 근거 문장이 남아 있는지 확인',
+      '나라 비교는 같은 연도의 세계은행 값끼리만',
+      '예약해 두므로 PC가 꺼져 있어도 게시',
+    ],
+    stack: ['Python', 'Playwright', 'World Bank API', 'GitHub Actions'],
+  },
+  {
+    id: 'techlog',
+    name: 'TechLog',
+    channel: '기술 블로그',
+    platform: 'gatsby',
+    time: '12:17',
+    summary:
+      '매일 점심에 기술 글과 썸네일을 만들고, 품질·SEO 검사를 통과한 글만 Gatsby 블로그에 발행합니다. RSS와 사이트맵도 함께 갱신되고 조회수는 공개로 보여 줍니다.',
+    steps: [
+      { icon: 'search', label: '주제 선정' },
+      { icon: 'file-text', label: '글 작성' },
+      { icon: 'image', label: '썸네일' },
+      { icon: 'shield-check', label: '품질·SEO 검사' },
+      { icon: 'upload', label: '발행' },
+      { icon: 'layers', label: 'RSS·사이트맵' },
+      { icon: 'repeat', label: '실패 시 재시도' },
+    ],
+    facts: ['썸네일 레이아웃 5종 × 테마 6종을 돌려 가며 사용', '실패하면 그날 안에 다시 시도', '발행 전 품질·SEO 검증'],
+    stack: ['Python', 'Gemini', 'Gatsby', 'GitHub Actions'],
+    link: { href: 'https://logic-phantom.github.io/', label: '블로그' },
   },
 ];
 
@@ -99,11 +169,12 @@ const fromProject = (p: Project): AutomationItem => ({
   href: p.link?.href ?? repoUrl(p.repo),
 });
 
-const CONTENT = ['issueflow', 'haru-discovery', 'techlog'];
+const PUBLISHED = publishers.map((p) => p.id); // 위 카드로 보여 주는 것
 const marked = allProjects.filter((p) => p.automation);
 
-export const contentBots = marked.filter((p) => CONTENT.includes(p.id)).map(fromProject);
-export const operations = marked.filter((p) => !CONTENT.includes(p.id)).map(fromProject);
+export const operations = marked
+  .filter((p) => !PUBLISHED.includes(p.id))
+  .map(fromProject);
 
 const brief = (id: string, name: string, kind: string, summary: string, time: string): AutomationItem => ({
   id,
@@ -124,9 +195,9 @@ export const briefings: AutomationItem[] = [
   brief('chiply', 'CHIPLY', '반도체·증시', '간밤 미국 증시와 반도체 뉴스를 근거와 함께 정리합니다.', '06:56'),
 ];
 
-export const automationCount = publishers.length + contentBots.length + briefings.length + operations.length;
+export const automationCount = publishers.length + briefings.length + operations.length;
 
-const everything = [...contentBots, ...briefings, ...operations];
+const everything = [...briefings, ...operations];
 export const nameOf = (id: string) => [...publishers, ...everything].find((a) => a.id === id)?.name ?? id;
 
 // 하루 일정(정해진 시각이 있는 것만). 시각은 각 저장소의 예약 설정 기준입니다.

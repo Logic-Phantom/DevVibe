@@ -186,19 +186,7 @@ export const building: Project[] = [
     statusNote: '릴리스 APK 빌드',
     icon: true,
   },
-  {
-    id: 'towerglide',
-    repo: 'TOWERGLIDE',
-    name: 'TOWERGLIDE',
-    kind: '3D 아케이드 비행',
-    platform: '게임',
-    summary: '고층 빌딩 사이를 비행기로 누비는 모바일 게임. 자유 비행, 링 코스, 기체 3종과 250m 청크 스트리밍 구조.',
-    facts: ['Core 로직 테스트 119개', 'GitHub Actions CI'],
-    stack: ['Unity 6', 'URP', 'C#'],
-    status: 'building',
-    statusNote: '에디터 테스트 전',
-    icon: true,
-  },
+
   {
     id: 'moodmix',
     repo: 'MoodMix',
@@ -262,12 +250,13 @@ export const building: Project[] = [
     kind: 'Threads 콘텐츠 자동 게시',
     platform: '웹',
     summary:
-      '사회 이슈를 매일 한 건 골라 텍스트·이미지·카드뉴스·세로 영상으로 만들고, 품질·정책 검사를 통과한 것만 Threads 공식 API로 게시합니다. GitHub Actions에서 돌아가며 무료 한도 안에서만 씁니다.',
+      '사회 이슈를 매일 한 건 골라 텍스트·이미지·카드뉴스·세로 영상으로 만들고, 품질·정책 검사를 통과한 것만 Threads 공식 API로 게시합니다. GitHub Actions에서 돌아갑니다.',
     facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 150개', '텍스트·이미지·카드뉴스·영상 4개 형식 게시 확인'],
     stack: ['Python', 'FastAPI', 'GitHub Actions'],
     status: 'live',
     statusNote: '매일 07:00 자동 게시 중',
     automation: true,
+    icon: true,
   },
   {
     id: 'haru-discovery',
@@ -276,12 +265,13 @@ export const building: Project[] = [
     kind: 'Facebook 카드뉴스 예약 게시',
     platform: '웹',
     summary:
-      '매일 아침 07:00(한국시간)에 카드뉴스 1개가 Facebook 프로필에 올라가도록 글과 카드를 여러 날 치 만들어 예약합니다. 글은 출처의 실제 문장에 묶어 두고, 유료 API는 쓰지 않습니다.',
+      '매일 아침 07:00(한국시간)에 카드뉴스 1개가 Facebook 프로필에 올라가도록 글과 카드를 여러 날 치 만들어 예약합니다. 글은 출처의 실제 문장에 묶어 둡니다.',
     facts: ['글 주제 25개 · 세계은행 데이터 주제 42개', '출처 근거 문장 재확인', '자동 시험 46개'],
     stack: ['Python', 'Playwright', 'GitHub Actions'],
     status: 'building',
     statusNote: '예약 글 07:00 게시 미확인',
     automation: true,
+    icon: true,
   },
   {
     id: 'autodesk',
@@ -311,6 +301,7 @@ export const building: Project[] = [
     status: 'building',
     statusNote: 'macOS 운영 중 · Windows 미검증',
     automation: true,
+    icon: true,
   },
 ];
 
@@ -327,6 +318,7 @@ export const earlier: Project[] = [
     status: 'live',
     statusNote: '운영 중',
     automation: true,
+    icon: true,
     link: { href: 'https://logic-phantom.github.io/', label: 'logic-phantom.github.io' },
   },
   {
@@ -335,25 +327,13 @@ export const earlier: Project[] = [
     name: '모바일 청첩장',
     kind: '웹 앱',
     platform: '웹',
-    summary: '갤러리, 일정·날씨, 공유하기, 계좌 보기를 담은 모바일 청첩장.',
+    summary: '제 결혼식에 쓰려고 만든 모바일 청첩장. 일정·날씨, 갤러리, 길찾기, 계좌 복사, 카카오톡 공유를 한 페이지에 담았습니다.',
     facts: [],
-    stack: ['Next.js', 'Tailwind CSS'],
+    stack: ['Next.js', 'TypeScript'],
     status: 'live',
     statusNote: '배포됨',
-    link: { href: 'https://invitation-dusky-psi.vercel.app/', label: '사이트 보기' },
-  },
-  {
-    id: 'emotiburn',
-    repo: 'EmotiBurn',
-    name: 'EmotiBurn',
-    kind: '모바일 앱',
-    platform: 'iOS · Android',
-    summary: '적어 둔 감정을 불꽃 연출로 태워 보내는 Flutter 앱.',
-    facts: [],
-    stack: ['Flutter', 'Dart'],
-    status: 'archived',
-    statusNote: '2025',
     icon: true,
+    link: { href: 'https://invitation-dusky-psi.vercel.app/', label: '사이트 보기' },
   },
 ];
 

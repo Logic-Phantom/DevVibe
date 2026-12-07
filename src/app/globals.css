@@ -22,6 +22,11 @@
   --data-ink: #ffffff;
   --fail: #d9573f; /* 차트의 실패 */
   --wait-ink: #161616;
+  --c1: #257de0; /* 차트 채널 색(검증한 범주 팔레트) */
+  --c2: #f47230;
+  --c3: #00b894;
+  --c4: #f2a600;
+  --c5: #ee7fac;
   --danger: #b42318; /* 오류 글자·테두리(배경 대비 4.5:1 이상) */
   --danger-soft: #fbeae8;
   --danger-line: #e9b8b2;
@@ -46,9 +51,30 @@
   --data-ink: #121212;
   --fail: #e0705a;
   --wait-ink: #161616;
+  --c1: #338ced;
+  --c2: #e76624;
+  --c3: #00a888;
+  --c4: #d28e05;
+  --c5: #e24d8b;
   --danger: #ff9b8f;
   --danger-soft: #2a1715;
   --danger-line: #6b2c26;
+  color-scheme: dark;
+}
+
+/* 첫 화면(궤도)은 테마와 상관없이 늘 어둡습니다. 같은 이름의 색을 덮어써서 버튼·글자를 그대로 씁니다. */
+.on-dark {
+  --bg: #0b0d11;
+  --sunk: #1a1d23;
+  --line: #262a31;
+  --line-strong: #3d424b;
+  --ink: #eeeeec;
+  --muted: #a9adb3;
+  --faint: #8a8f96;
+  --accent: #eeeeec;
+  --accent-hover: #d0d0ce;
+  --accent-ink: #0b0d11;
+  color: var(--ink);
   color-scheme: dark;
 }
 

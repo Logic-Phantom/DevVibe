@@ -76,6 +76,12 @@ function threads() {
   return [...days];
 }
 
+function facebook() {
+  // 하루발견은 Facebook에 미리 예약해 둡니다. 게시된 글과, 날짜가 지난 예약 글을 셉니다.
+  const list = JSON.parse(file('haru-discovery', 'history.json', 'state').toString('utf8'));
+  return list.filter((x) => x.status === 'PUBLISHED' || (x.status === 'SCHEDULED' && x.date <= to)).map((x) => x.date);
+}
+
 const WORKFLOWS = [
   ['strangerecords', 'StrangeRecords', 'daily-shorts.yml'],
   ['factbok', 'FactBokAI', 'daily.yml'],
@@ -102,6 +108,7 @@ const stats = {
     { id: 'factbok', counts: count(instagram()) },
     { id: 'techlog', counts: count(blog()) },
     { id: 'issueflow', counts: count(threads()) },
+    { id: 'haru-discovery', counts: count(facebook()) },
   ],
   runs,
 };

@@ -21,7 +21,6 @@ const groups = [
       { icon: 'vite', name: '앱인토스 SDK · Vite', where: '내 차 어딨지?, 사이즈 어때?' },
       { icon: 'nextdotjs', name: 'Next.js · React', where: '이 사이트, 모바일 청첩장' },
       { icon: 'tauri', name: 'Tauri · Rust', where: 'AutoDesk' },
-      { icon: 'unity', name: 'Unity 6 · C#', where: 'TOWERGLIDE' },
     ],
   },
   {

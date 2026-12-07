@@ -1,5 +1,5 @@
-import { briefings, contentBots, operations, publishers, type AutomationItem } from '@/data/automations';
-import { PostGrid, RunBars } from './Charts';
+import { briefings, operations, publishers, type AutomationItem } from '@/data/automations';
+import { DaySchedule, PostChart, RunBars } from './Charts';
 import { AppIcon, Brand, Line } from './Icons';
 
 function Row({ a }: { a: AutomationItem }) {
@@ -21,7 +21,7 @@ function Row({ a }: { a: AutomationItem }) {
     </>
   );
   return (
-    <li className="border-b border-line">
+    <li id={`app-${a.id}`} className="scroll-mt-24 border-b border-line">
       {a.href ? (
         <a href={a.href} target="_blank" rel="noopener noreferrer" className="row row-link">
           {body}
@@ -51,14 +51,19 @@ export default function Automation() {
   return (
     <section id="automation" className="section">
       <div className="wrap">
-        <h2 className="h2">자동화</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-          글과 영상을 만들고 검사해서 플랫폼에 올리는 일까지 이어서 처리합니다. 대부분 GitHub Actions에서 돌아 PC를 꺼 두어도 됩니다.
-        </p>
+        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+          <div>
+            <h2 className="h2">자동화</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+              글과 영상을 만들고 검사해서 플랫폼에 올리는 일까지 이어서 처리합니다. 대부분 GitHub Actions에서 돌아 PC를 꺼 두어도 됩니다.
+            </p>
+          </div>
+          <DaySchedule />
+        </div>
 
         <div className="mt-14 grid gap-x-12 gap-y-14 lg:grid-cols-2">
           {publishers.map((p) => (
-            <article key={p.id} className="border-t border-ink pt-6">
+            <article key={p.id} id={`app-${p.id}`} className="scroll-mt-24 border-t border-ink pt-6">
               <div className="flex flex-wrap items-center gap-4">
                 <AppIcon id={p.id} name={p.name} icon size="h-14 w-14" />
                 <div className="min-w-0 flex-1">
@@ -101,11 +106,10 @@ export default function Automation() {
         </div>
 
         <div className="mt-20 grid gap-14 border-y border-line py-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-          <PostGrid />
+          <PostChart />
           <RunBars />
         </div>
 
-        <Group title="콘텐츠 자동 게시" note="주제 선정, 제작, 검사, 게시까지 이어집니다." items={contentBots} />
         <Group title="카카오톡 아침 브리핑" note="필요한 정보를 모아 나에게 보냅니다. 비공개로 운영합니다." items={briefings} />
         <Group title="운영과 백업" note="자동화가 멈추지 않았는지 살피고, 저장소와 파일을 지킵니다." items={operations} />
       </div>

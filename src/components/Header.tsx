@@ -56,7 +56,7 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled || open ? 'border-line bg-bg' : 'border-transparent bg-transparent'
+        scrolled || open ? 'border-line bg-bg' : 'on-dark border-transparent bg-transparent'
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between">
