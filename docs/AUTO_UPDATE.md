@@ -19,12 +19,14 @@
 ## 넣지 않는 저장소
 
 `Logic-Phantom`, `Logic-Phantom.github.io`, `DevVibe`, 포크, README가 제목 한 줄뿐인 저장소(예: `NDS`),
-`Tlog`, `one-s-first-trip`, `Springboot_JPA`, `Springboot-Restful`.
+`Tlog`, `one-s-first-trip`, `Springboot_JPA`, `Springboot-Restful`,
+`EmotiBurn`, `TOWERGLIDE`(2026-12-07 주인 요청으로 뺌).
 
 ## 내용 규칙
 
 - 설명·숫자(테스트 수, 데이터 건수, 노선 수 등)는 README에 적힌 것만 씁니다. 추측하거나 반올림해 부풀리지 않습니다.
 - `summary`는 1~2문장, `facts`는 2~3개, 각 항목은 짧은 명사구로 씁니다. 기존 항목의 말투를 따릅니다.
+- “무료 한도”, “유료 API를 쓰지 않음”, “비용 0원”처럼 비용을 아낀다는 문구는 README에 있어도 옮기지 않습니다(2026-12-07 주인 요청).
 - 마케팅 문구, 이모지, “혁신적인”, “강력한”, “최고의” 같은 말은 쓰지 않습니다.
 - 개인정보(이메일, 계정 ID, Supabase ref, 워크스페이스 번호 등)는 옮기지 않습니다.
 
