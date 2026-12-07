@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-06 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-07 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -68,7 +68,7 @@ export const released: Project[] = [
     platform: '토스 미니앱',
     summary:
       '주차한 순간의 위치·층·구역·사진을 남기고, 경과 시간과 직접 입력한 요금표로 예상 주차요금을 계산합니다. 로그인·서버 없이 기기에만 저장합니다.',
-    facts: ['요금표 저장·재사용', '기록 검색·통계', 'Vitest 단위 테스트'],
+    facts: ['요금표 저장·재사용 · 사진으로 채우기', '기록 검색·통계', '테스트 60개'],
     stack: ['TypeScript', 'Vite', '앱인토스 SDK'],
     status: 'released',
     statusNote: '2026-11 출시',
@@ -263,7 +263,7 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '사회 이슈를 매일 한 건 골라 텍스트·이미지·카드뉴스·세로 영상으로 만들고, 품질·정책 검사를 통과한 것만 Threads 공식 API로 게시합니다. GitHub Actions에서 돌아가며 무료 한도 안에서만 씁니다.',
-    facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 145개', '텍스트·이미지·카드뉴스·영상 4개 형식 게시 확인'],
+    facts: ['한국은행 ECOS 공식 API로 근거 수치 조회', '테스트 150개', '텍스트·이미지·카드뉴스·영상 4개 형식 게시 확인'],
     stack: ['Python', 'FastAPI', 'GitHub Actions'],
     status: 'live',
     statusNote: '매일 07:00 자동 게시 중',
