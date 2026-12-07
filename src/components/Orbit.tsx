@@ -90,9 +90,7 @@ export default function Orbit({ bodies, rings }: { bodies: OrbitBody[]; rings: O
   selectedRef.current = selected;
   pausedRef.current = paused;
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
-  }, []);
+  // 한 바퀴에 2~5분 걸리는 느린 움직임이라 '애니메이션 줄이기' 설정에서도 돌립니다. 멈추기 버튼으로 세울 수 있습니다.
 
   useEffect(() => {
     const canvas = canvasRef.current!;
