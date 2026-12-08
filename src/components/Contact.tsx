@@ -62,7 +62,8 @@ export default function Contact() {
                   {c.icon === 'mail' ? <Line name="mail" /> : <Brand name={c.icon} />}
                   {c.label}
                 </dt>
-                <dd className="min-w-0 truncate">
+                {/* truncate가 링크의 넓힌 터치 영역을 자르지 않도록 위아래 여백을 두고 마진으로 상쇄합니다 */}
+                <dd className="-my-2.5 min-w-0 truncate py-2.5">
                   <a
                     href={c.href}
                     target={c.href.startsWith('mailto') ? undefined : '_blank'}

@@ -60,7 +60,7 @@ export default function Header() {
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between">
-        <a href="#top" className="flex items-baseline gap-2" onClick={() => setOpen(false)}>
+        <a href="#top" className="hit flex items-baseline gap-2" onClick={() => setOpen(false)}>
           <span className="text-[15px] font-bold tracking-[-0.02em]">임채명</span>
           <span className="text-xs text-faint">Forest_LIM</span>
         </a>
