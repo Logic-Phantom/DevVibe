@@ -250,7 +250,8 @@ export function PostChart() {
 // 예약 실행 결과. 막대 길이는 실행 횟수입니다.
 export function RunBars() {
   const [ref, seen] = useInView<HTMLElement>();
-  const rows = [...stats.runs].sort((a, b) => b.total - a.total);
+  // 기간 안에 실행이 없는 것(막 시작한 자동화)은 빈 막대가 되므로 뺍니다.
+  const rows = stats.runs.filter((r) => r.total > 0).sort((a, b) => b.total - a.total);
   const max = rows[0].total;
   const total = sum(rows.map((r) => r.total));
   const success = sum(rows.map((r) => r.success));

@@ -97,10 +97,17 @@ const WORKFLOWS = [
   ['cloudrepo', 'CloudRepo', 'cloud-backup.yml'],
 ];
 const range = encodeURIComponent(`${from}T00:00:00+09:00..${to}T23:59:59+09:00`);
+// status=completed·success 필터의 total_count는 일부 실행을 빠뜨려(2026-12-08 CHIPLY 179건 중 2건 누락 확인)
+// 기간 안의 실행을 모두 받아 직접 셉니다.
 const runs = WORKFLOWS.map(([id, repo, wf]) => {
-  const total = (status) =>
-    json(`repos/${OWNER}/${repo}/actions/workflows/${wf}/runs?created=${range}&per_page=1&status=${status}`).total_count;
-  return { id, total: total('completed'), success: total('success') };
+  const list = [];
+  for (let page = 1; page <= 20; page++) {
+    const { workflow_runs } = json(`repos/${OWNER}/${repo}/actions/workflows/${wf}/runs?created=${range}&per_page=100&page=${page}`);
+    list.push(...workflow_runs);
+    if (workflow_runs.length < 100) break;
+  }
+  const done = list.filter((r) => r.status === 'completed');
+  return { id, total: done.length, success: done.filter((r) => r.conclusion === 'success').length };
 });
 
 const stats = {
