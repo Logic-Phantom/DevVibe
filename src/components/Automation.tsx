@@ -1,4 +1,4 @@
-import { briefings, operations, publishers, type AutomationItem } from '@/data/automations';
+import { briefings, hubFacts, operations, publishers, type AutomationItem } from '@/data/automations';
 import { DaySchedule, PostChart, RunBars } from './Charts';
 import { AppIcon, Brand, Line } from './Icons';
 
@@ -33,11 +33,28 @@ function Row({ a }: { a: AutomationItem }) {
   );
 }
 
-function Group({ title, note, items }: { title: string; note: string; items: AutomationItem[] }) {
+function Group({
+  title,
+  note,
+  items,
+  facts,
+}: {
+  title: string;
+  note: string;
+  items: AutomationItem[];
+  facts?: string[];
+}) {
   return (
     <div className="mt-16">
       <h3 className="text-xl font-semibold">{title}</h3>
       <p className="mt-1 text-muted">{note}</p>
+      {facts && (
+        <ul className="mt-4 space-y-1.5 text-sm text-muted">
+          {facts.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      )}
       <ul className="mt-5 border-t border-line">
         {items.map((a) => (
           <Row key={a.id} a={a} />
@@ -110,7 +127,12 @@ export default function Automation() {
           <RunBars />
         </div>
 
-        <Group title="카카오톡 아침 브리핑" note="필요한 정보를 모아 나에게 보냅니다. 비공개로 운영합니다." items={briefings} />
+        <Group
+          title="아침 브리핑"
+          note="네 서비스의 결과를 허브가 모아 카톡 1건과 암호화 대시보드로 보냅니다. 비공개로 운영합니다."
+          items={briefings}
+          facts={hubFacts}
+        />
         <Group title="운영과 백업" note="자동화가 멈추지 않았는지 살피고, 저장소와 파일을 지킵니다." items={operations} />
       </div>
     </section>

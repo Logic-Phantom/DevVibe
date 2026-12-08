@@ -82,6 +82,8 @@ function facebook() {
   return list.filter((x) => x.status === 'PUBLISHED' || (x.status === 'SCHEDULED' && x.date <= to)).map((x) => x.date);
 }
 
+// 워크플로 실행 결과만 셉니다. 2026-12-08부터 네 브리핑 서비스는 digest 모드(카톡 대신 결과만 기록)지만
+// 같은 daily.yml이 돌므로 숫자는 그대로 맞습니다. 카톡은 MorningBrief가 하루 1건 보내며, 백업 cron 실행도 각각 한 번씩 셉니다.
 const WORKFLOWS = [
   ['strangerecords', 'StrangeRecords', 'daily-shorts.yml'],
   ['factbok', 'FactBokAI', 'daily.yml'],
@@ -91,6 +93,7 @@ const WORKFLOWS = [
   ['jarvis', 'JARVIS', 'daily.yml'],
   ['fixedcost', 'FixedCost', 'daily.yml'],
   ['subscriptionradar', 'SubscriptionRadar', 'daily.yml'],
+  ['morningbrief', 'MorningBrief', 'daily.yml'],
   ['cloudrepo', 'CloudRepo', 'cloud-backup.yml'],
 ];
 const range = encodeURIComponent(`${from}T00:00:00+09:00..${to}T23:59:59+09:00`);

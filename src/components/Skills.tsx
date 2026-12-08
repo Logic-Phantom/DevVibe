@@ -10,7 +10,7 @@ const groups = [
       { icon: 'githubactions', name: 'GitHub Actions', where: '예약 제작·게시, 백업, 테스트' },
       { icon: 'python', name: 'Python', where: '콘텐츠 제작, 브리핑, 데이터 수집' },
       { icon: 'ffmpeg', name: 'FFmpeg', where: '쇼츠·릴스 영상 제작' },
-      { icon: 'cloudflare', name: 'Cloudflare', where: 'AI Automation HQ, CHIPLY' },
+      { icon: 'cloudflare', name: 'Cloudflare', where: 'AI Automation HQ, CHIPLY, 아침 브리핑' },
     ],
   },
   {
@@ -30,7 +30,7 @@ const groups = [
       { icon: 'instagram', name: 'Instagram', where: '팩폭선배' },
       { icon: 'threads', name: 'Threads', where: 'IssueFlow' },
       { icon: 'facebook', name: 'Facebook', where: '하루발견' },
-      { icon: 'kakaotalk', name: '카카오톡', where: '아침 브리핑, 운영 보고서' },
+      { icon: 'kakaotalk', name: '카카오톡', where: '아침 브리핑 허브(하루 1건), 운영 보고서' },
     ],
   },
   {

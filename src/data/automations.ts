@@ -176,23 +176,46 @@ export const operations = marked
   .filter((p) => !PUBLISHED.includes(p.id))
   .map(fromProject);
 
-const brief = (id: string, name: string, kind: string, summary: string, time: string): AutomationItem => ({
+const brief = (
+  id: string,
+  name: string,
+  kind: string,
+  summary: string,
+  time: string,
+  note = '허브로 전달',
+): AutomationItem => ({
   id,
   name,
   kind,
   summary,
-  note: '개인 운영 중',
+  note,
   time,
   icon: true,
   brand: 'kakaotalk',
 });
 
 // 비공개 저장소. 개인 데이터가 들어 있어 무엇을 하는지만 적습니다.
+// 2026-12-08부터 네 서비스는 카톡을 직접 보내지 않고 결과만 남기며, MorningBrief가 모아 하루 한 번 보냅니다.
 export const briefings: AutomationItem[] = [
-  brief('jarvis', '자비스', '날씨·뉴스', '날씨와 우산·옷차림, 최근 7일 주요 이슈를 보냅니다.', '06:47'),
+  brief(
+    'morningbrief',
+    '아침 브리핑',
+    '브리핑 허브',
+    '아래 네 서비스가 digest.v1 형식으로 남긴 결과를 07:15까지 기다려 모으고, 200자 이내 카톡 1건과 암호화 대시보드로 보냅니다.',
+    '07:12',
+    '개인 운영 중',
+  ),
+  brief('jarvis', '자비스', '날씨·뉴스', '날씨와 우산·옷차림, 최근 7일 주요 이슈를 정리합니다.', '06:47'),
   brief('subscriptionradar', '서울청약알리미', '청약', '서울 아파트 청약을 모아 내 조건으로 자격을 판정합니다.', '06:55'),
-  brief('fixedcost', '고정비 레이더', '가계', '공과금·구독료·결제 예정을 메일에서 모읍니다.', '06:55'),
+  brief('fixedcost', '고정비 레이더', '가계', '공과금·구독료·결제 예정을 메일에서 모읍니다. 허브에는 암호화해 넘깁니다.', '06:55'),
   brief('chiply', 'CHIPLY', '반도체·증시', '간밤 미국 증시와 반도체 뉴스를 근거와 함께 정리합니다.', '06:56'),
+];
+
+// 아침 브리핑 허브의 설계. 대시보드 주소와 열쇠는 개인 금액이 담긴 페이지라 적지 않습니다.
+export const hubFacts = [
+  '서비스마다 카톡을 보내던 것을 digest.v1 계약 하나로 묶어 하루 1건으로 줄임',
+  '대시보드는 페이지 전체를 AES-256-GCM으로 암호화하고 열쇠는 링크 fragment에만 둠, CSP는 해시 스크립트 1개',
+  '07:15 마감까지 30초 간격으로 수집하고, 늦게 온 결과는 백업 실행이 카톡 없이 대시보드만 다시 게시',
 ];
 
 export const automationCount = publishers.length + briefings.length + operations.length;
