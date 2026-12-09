@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-08 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-09 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -218,10 +218,10 @@ export const building: Project[] = [
     id: 'dailyroll',
     repo: 'DaliyMoney',
     name: 'DailyRoll',
-    kind: '하루 예산 위젯',
+    kind: '월 예산 위젯',
     platform: 'Android',
     summary:
-      '결제 알림을 스마트폰 안에서만 읽어 지출을 기록하고, 하루 예산의 남은 금액을 이번 달 안에서 다음 날로 이월해 홈 화면 위젯에 보여 줍니다.',
+      '카카오뱅크 카드 결제 알림을 스마트폰 안에서만 읽어 지출을 기록하고, 한 달 예산(기본 50만 원)에서 쓴 만큼 빼서 남은 금액과 하루 권장 사용액을 홈 화면 위젯에 보여 줍니다.',
     facts: ['코어 Kotlin 테스트 82개', '서버·회원가입·광고 SDK 없음', '배포용 빌드에 인터넷 권한 없음'],
     stack: ['React Native', 'Expo', 'Kotlin', 'SQLite'],
     status: 'building',
