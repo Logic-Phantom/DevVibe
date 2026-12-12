@@ -222,7 +222,7 @@ export const building: Project[] = [
     platform: 'Android',
     summary:
       '카카오뱅크 카드 결제 알림을 스마트폰 안에서만 읽어 지출을 기록하고, 한 달 예산(기본 50만 원)에서 쓴 만큼 빼서 남은 금액과 하루 권장 사용액을 홈 화면 위젯에 보여 줍니다.',
-    facts: ['코어 Kotlin 테스트 82개', '서버·회원가입·광고 SDK 없음', '배포용 빌드에 인터넷 권한 없음'],
+    facts: ['코어 Kotlin 테스트 97개', '서버·회원가입·광고 SDK 없음', '배포용 빌드에 인터넷 권한 없음'],
     stack: ['React Native', 'Expo', 'Kotlin', 'SQLite'],
     status: 'building',
     statusNote: '실기기 QA 전',
