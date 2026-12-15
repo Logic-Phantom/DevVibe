@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 색은 여기서만 정합니다. 기본은 흰 바탕, 헤더 버튼으로 어두운 화면을 고를 수 있습니다.
-   파랑(data)은 차트에만, 강조(accent)는 주 버튼에 씁니다. */
+/* 색은 여기서만 정합니다. 첫 화면(우주)은 어둡고, 아래 섹션은 흰 바탕의 청사진입니다.
+   첫 화면 궤도의 네 색을 아래 섹션에서도 씁니다. 파랑(data)은 차트에, 청사진 파랑(hud)은 틀·눈금·작은 표기에만 씁니다. */
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
@@ -30,39 +30,19 @@
   --danger: #b42318; /* 오류 글자·테두리(배경 대비 4.5:1 이상) */
   --danger-soft: #fbeae8;
   --danger-line: #e9b8b2;
+  --hud: #2f62cc; /* 청사진 선 */
+  --hud-dim: rgba(47, 98, 204, 0.3);
+  --panel: rgba(255, 255, 255, 0.86);
+  --orbit-line: rgba(22, 22, 22, 0.2);
+  --o-publish: #d9a441; /* 궤도 색(src/data/space.ts와 같음) */
+  --o-ops: #6f93d8;
+  --o-released: #5fb88a;
+  --o-building: #9aa3ad;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
-  --bg: #121212;
-  --surface: #121212;
-  --sunk: #242424;
-  --line: #2c2c2c;
-  --line-strong: #4a4a48;
-  --ink: #f0f0ee;
-  --muted: #a8a8a5;
-  --faint: #888886;
-  --accent: #f0f0ee;
-  --accent-hover: #d4d4d2;
-  --accent-ink: #161616;
-  --ok: #6fcf97;
-  --wait: #d9a441;
-  --data: #4c86e0;
-  --data-ink: #121212;
-  --fail: #e0705a;
-  --wait-ink: #161616;
-  --c1: #338ced;
-  --c2: #e76624;
-  --c3: #00a888;
-  --c4: #d28e05;
-  --c5: #e24d8b;
-  --danger: #ff9b8f;
-  --danger-soft: #2a1715;
-  --danger-line: #6b2c26;
-  color-scheme: dark;
-}
-
-/* 첫 화면(궤도)은 테마와 상관없이 늘 어둡습니다. 같은 이름의 색을 덮어써서 버튼·글자를 그대로 씁니다. */
+/* 첫 화면(궤도)과 맨 아래 행성 지평선은 늘 어둡습니다. 같은 이름의 색을 덮어써서 버튼·글자를 그대로 씁니다. */
 .on-dark {
   --bg: #0b0d11;
   --sunk: #1a1d23;
@@ -74,6 +54,8 @@
   --accent: #eeeeec;
   --accent-hover: #d0d0ce;
   --accent-ink: #0b0d11;
+  --hud: #5b8def;
+  --hud-dim: rgba(91, 141, 239, 0.35);
   color: var(--ink);
   color-scheme: dark;
 }
@@ -87,7 +69,8 @@
 
   body {
     @apply antialiased;
-    background: var(--bg);
+    /* 배경은 html이 칠합니다. body까지 칠하면 뒤에 깔린 별 캔버스를 가립니다. */
+    background: transparent;
     color: var(--ink);
     word-break: keep-all;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -110,7 +93,7 @@
   }
 
   .section {
-    @apply border-t border-line py-20 md:py-28;
+    @apply relative py-24 md:py-32;
   }
 
   .h2 {
@@ -164,8 +147,132 @@
   }
 
   .field {
-    @apply w-full rounded-lg border border-line-strong bg-bg px-3.5 py-3 text-sm text-ink placeholder:text-faint transition-colors focus:border-ink;
+    @apply w-full rounded-lg border border-line-strong bg-bg px-3.5 py-3 text-sm text-ink placeholder:text-faint transition-colors focus:border-hud;
   }
+
+  .mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+  }
+  .kicker {
+    @apply mono text-[11px] uppercase text-faint;
+  }
+}
+
+/* 청사진 틀: 네 모서리에만 짧은 꺾쇠를 그립니다. 카드 대신 이 틀로 묶습니다. */
+.hud {
+  --k: 14px;
+  position: relative;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(var(--hud), var(--hud)) top left / var(--k) 1px,
+    linear-gradient(var(--hud), var(--hud)) top left / 1px var(--k),
+    linear-gradient(var(--hud), var(--hud)) top right / var(--k) 1px,
+    linear-gradient(var(--hud), var(--hud)) top right / 1px var(--k),
+    linear-gradient(var(--hud), var(--hud)) bottom left / var(--k) 1px,
+    linear-gradient(var(--hud), var(--hud)) bottom left / 1px var(--k),
+    linear-gradient(var(--hud), var(--hud)) bottom right / var(--k) 1px,
+    linear-gradient(var(--hud), var(--hud)) bottom right / 1px var(--k),
+    var(--panel);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  backdrop-filter: blur(3px);
+}
+
+/* 치수선: 양 끝에 세로 눈금이 있는 가는 선 */
+.measure {
+  position: relative;
+  height: 9px;
+  background:
+    linear-gradient(var(--hud-dim), var(--hud-dim)) center / 100% 1px no-repeat,
+    linear-gradient(var(--hud), var(--hud)) left / 1px 100% no-repeat,
+    linear-gradient(var(--hud), var(--hud)) right / 1px 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--hud-dim) 0 1px, transparent 1px 48px) center / 100% 5px no-repeat;
+}
+
+/* 작은 행성(구). --pc에 색을 넣습니다. */
+.planet {
+  --pc: var(--o-ops);
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 250, 235, 0.55), transparent 38%),
+    radial-gradient(circle at 70% 75%, rgba(6, 8, 12, 0.85), transparent 62%),
+    var(--pc);
+  box-shadow: inset -2px -3px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* 출시한 앱: 아이콘 둘레를 도는 위성 */
+.orbit-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5.75rem;
+  height: 5.75rem;
+  flex-shrink: 0;
+}
+.orbit-slot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px dashed var(--orbit-line);
+}
+.orbit-slot > .moon-track {
+  position: absolute;
+  inset: 0;
+  animation: spin var(--d, 16s) linear infinite;
+}
+.orbit-slot > .moon-track::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 9999px;
+  background: var(--pc, var(--o-released));
+  box-shadow: 0 0 0 3px var(--bg);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 연락: 신호 탐지기 */
+.radar-sweep {
+  transform-origin: 50% 50%;
+  animation: spin 6s linear infinite;
+}
+@keyframes ping-ring {
+  from {
+    r: 6;
+    opacity: 0.9;
+  }
+  to {
+    r: 58;
+    opacity: 0;
+  }
+}
+.radar-ping {
+  animation: ping-ring 3s ease-out infinite;
+}
+
+/* 스크롤해서 화면에 들어오면 떠오릅니다. 스크립트가 html에 .reveal-on을 붙였을 때만 숨깁니다(스크립트가 없으면 그대로 보임). */
+.reveal-on [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.reveal-on [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
 }
 
 /* 차트 설명 풍선 */

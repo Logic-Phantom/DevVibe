@@ -29,9 +29,11 @@ module.exports = {
         danger: 'var(--danger)',
         'danger-soft': 'var(--danger-soft)',
         'danger-line': 'var(--danger-line)',
+        hud: 'var(--hud)',
       },
       fontFamily: {
         sans: ['"Pretendard Variable"', 'Pretendard', 'system-ui', 'sans-serif'],
+        mono: ['ui-monospace', '"SF Mono"', '"JetBrains Mono"', 'Menlo', 'Consolas', 'monospace'],
       },
     },
   },

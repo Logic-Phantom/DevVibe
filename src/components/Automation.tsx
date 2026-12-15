@@ -1,6 +1,8 @@
 import { briefings, hubFacts, operations, publishers, type AutomationItem } from '@/data/automations';
+import { ORBIT } from '@/data/space';
 import { DaySchedule, PostChart, RunBars } from './Charts';
 import { AppIcon, Brand, Line } from './Icons';
+import SectionHead from './SectionHead';
 
 function Row({ a }: { a: AutomationItem }) {
   const body = (
@@ -35,18 +37,24 @@ function Row({ a }: { a: AutomationItem }) {
 
 function Group({
   title,
+  code,
   note,
   items,
   facts,
 }: {
   title: string;
+  code: string;
   note: string;
   items: AutomationItem[];
   facts?: string[];
 }) {
   return (
-    <div className="mt-16">
-      <h3 className="text-xl font-semibold">{title}</h3>
+    <div className="mt-20" data-reveal>
+      <p className="kicker flex items-center gap-2">
+        <span className="planet h-2.5 w-2.5" style={{ ['--pc' as string]: ORBIT.ops.color }} aria-hidden />
+        ORBIT 02 · {code}
+      </p>
+      <h3 className="mt-3 text-xl font-semibold">{title}</h3>
       <p className="mt-1 text-muted">{note}</p>
       {facts && (
         <ul className="mt-4 space-y-1.5 text-sm text-muted">
@@ -69,20 +77,47 @@ export default function Automation() {
     <section id="automation" className="section">
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
-          <div>
-            <h2 className="h2">자동화</h2>
+          <SectionHead
+            id="automation"
+            title="자동화"
+            planets={[ORBIT.publish.color, ORBIT.ops.color]}
+            meta={`${publishers.length + briefings.length + operations.length} BODIES`}
+          >
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
               글과 영상을 만들고 검사해서 플랫폼에 올리는 일까지 이어서 처리합니다. 대부분 GitHub Actions에서 돌아 PC를 꺼 두어도 됩니다.
             </p>
+            <p className="kicker mt-8 flex items-center gap-2">
+              <span className="planet h-2.5 w-2.5" style={{ ['--pc' as string]: ORBIT.publish.color }} aria-hidden />
+              ORBIT 01 · 가장 안쪽 궤도 — 매일 자동 게시
+            </p>
+          </SectionHead>
+          <div className="hud p-5 sm:p-6" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
+            <DaySchedule />
           </div>
-          <DaySchedule />
         </div>
 
-        <div className="mt-14 grid gap-x-12 gap-y-14 lg:grid-cols-2">
-          {publishers.map((p) => (
-            <article key={p.id} id={`app-${p.id}`} className="scroll-mt-24 border-t border-ink pt-6">
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {publishers.map((p, i) => (
+            <article
+              key={p.id}
+              id={`app-${p.id}`}
+              className="hud scroll-mt-24 p-6 sm:p-7"
+              data-reveal
+              style={{ '--i': i % 2 } as React.CSSProperties}
+            >
+              <p className="kicker mb-5 flex justify-between">
+                <span>BODY {String(i + 1).padStart(2, '0')}</span>
+                <span className="tabular-nums">T {p.time} KST</span>
+              </p>
               <div className="flex flex-wrap items-center gap-4">
-                <AppIcon id={p.id} name={p.name} icon size="h-14 w-14" />
+                <span className="relative">
+                  <AppIcon id={p.id} name={p.name} icon size="h-14 w-14" />
+                  <span
+                    className="planet absolute -bottom-1 -right-1 h-3.5 w-3.5"
+                    style={{ ['--pc' as string]: ORBIT.publish.color }}
+                    aria-hidden
+                  />
+                </span>
                 <div className="min-w-0 flex-1">
                   <h3 className="text-2xl font-semibold tracking-[-0.02em]">{p.name}</h3>
                   <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
@@ -101,13 +136,16 @@ export default function Automation() {
                 )}
               </div>
               <p className="mt-5 leading-relaxed text-muted">{p.summary}</p>
-              <ol className="mt-6 grid grid-cols-4 gap-x-2 gap-y-5 sm:grid-cols-7">
-                {p.steps.map((s) => (
+              <ol className="mt-7 grid grid-cols-4 gap-x-2 gap-y-6 sm:grid-cols-7">
+                {p.steps.map((s, k) => (
                   <li key={s.label} className="text-xs leading-snug">
-                    <span className="mb-2 flex items-center gap-2">
-                      <Line name={s.icon} className="h-5 w-5" />
-                      <span className="h-px flex-1 bg-line-strong" aria-hidden />
+                    <span className="mb-2.5 flex items-center gap-1.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[color:var(--hud-dim)] text-hud">
+                        <Line name={s.icon} className="h-4 w-4" />
+                      </span>
+                      <span className="h-px flex-1 border-t border-dashed border-line-strong" aria-hidden />
                     </span>
+                    <span className="mono mb-0.5 block text-[10px] text-faint">{String(k + 1).padStart(2, '0')}</span>
                     {s.label}
                   </li>
                 ))}
@@ -122,18 +160,25 @@ export default function Automation() {
           ))}
         </div>
 
-        <div className="mt-20 grid gap-14 border-y border-line py-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-          <PostChart />
-          <RunBars />
+        <div className="hud mt-20 p-6 sm:p-8" data-reveal>
+          <p className="kicker mb-8 flex justify-between gap-4">
+            <span>TELEMETRY · 최근 30일 기록</span>
+            <span className="hidden sm:inline">SOURCE · GitHub Actions</span>
+          </p>
+          <div className="grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+            <PostChart />
+            <RunBars />
+          </div>
         </div>
 
         <Group
           title="아침 브리핑"
+          code="BRIEFING"
           note="네 서비스의 결과를 허브가 모아 카톡 1건과 암호화 대시보드로 보냅니다. 비공개로 운영합니다."
           items={briefings}
           facts={hubFacts}
         />
-        <Group title="운영과 백업" note="자동화가 멈추지 않았는지 살피고, 저장소와 파일을 지킵니다." items={operations} />
+        <Group title="운영과 백업" code="OPERATIONS" note="자동화가 멈추지 않았는지 살피고, 저장소와 파일을 지킵니다." items={operations} />
       </div>
     </section>
   );

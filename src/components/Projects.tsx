@@ -1,6 +1,8 @@
 import { building, earlier, released, repoUrl, type Project } from '@/data/projects';
+import { ORBIT } from '@/data/space';
 import { StageBar } from './Charts';
 import { AppIcon, Brand, Line } from './Icons';
+import SectionHead from './SectionHead';
 
 // 자동화는 위 섹션에서 보여 주므로 여기서는 뺍니다.
 const apps = building.filter((p) => !p.automation);
@@ -28,7 +30,7 @@ function Status({ p }: { p: Project }) {
 
 function Rows({ items }: { items: Project[] }) {
   return (
-    <ul className="mt-5 border-t border-line">
+    <ul className="mt-5 border-t border-line" data-reveal>
       {items.map((p) => (
         <li key={p.id} id={`app-${p.id}`} className="scroll-mt-24 border-b border-line">
           <a href={p.link?.href ?? repoUrl(p.repo)} target="_blank" rel="noopener noreferrer" className="row row-link">
@@ -53,17 +55,35 @@ function Rows({ items }: { items: Project[] }) {
   );
 }
 
+// 묶음 머리말: 이 묶음이 첫 화면의 몇 번째 궤도인지 함께 적습니다.
+function Orbit({ no, code, color, title }: { no: string; code: string; color: string; title: string }) {
+  return (
+    <div className="mt-20" data-reveal>
+      <p className="kicker flex items-center gap-2">
+        <span className="planet h-2.5 w-2.5" style={{ ['--pc' as string]: color }} aria-hidden />
+        ORBIT {no} · {code}
+      </p>
+      <h3 className="mt-3 text-xl font-semibold">{title}</h3>
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="work" className="section">
       <div className="wrap">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
-          <div>
-            <h2 className="h2">앱</h2>
+          <SectionHead
+            id="work"
+            title="앱"
+            planets={[ORBIT.released.color, ORBIT.building.color]}
+            meta={`${released.length + apps.length} BODIES`}
+          >
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
               지금 출시한 앱은 토스 미니앱 {released.length}개입니다. Google Play 앱은 아직 출시 전입니다.
             </p>
-          </div>
+          </SectionHead>
+          <div data-reveal style={{ '--i': 1 } as React.CSSProperties}>
           <StageBar
             parts={[
               { label: '토스 출시', value: released.length, tone: 'bg-data', text: 'text-data-ink' },
@@ -71,15 +91,28 @@ export default function Projects() {
               { label: '개발·테스트 중', value: making.length, tone: 'bg-line-strong', text: 'text-ink' },
             ]}
           />
+          </div>
         </div>
 
-        <h3 className="mt-16 text-xl font-semibold">출시</h3>
-        <ul className="mt-5 grid gap-x-12 md:grid-cols-2">
-          {released.map((p) => (
-            <li key={p.id} id={`app-${p.id}`} className="scroll-mt-24 border-t border-line py-8">
+        <Orbit no="03" code="LAUNCHED" color={ORBIT.released.color} title="출시" />
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          {released.map((p, i) => (
+            <li
+              key={p.id}
+              id={`app-${p.id}`}
+              className="hud scroll-mt-24 p-6"
+              data-reveal
+              style={{ '--i': i % 2 } as React.CSSProperties}
+            >
               <article className="flex h-full flex-col">
-                <div className="flex items-center gap-4">
-                  <AppIcon id={p.id} name={p.name} icon={p.icon} size="h-14 w-14" />
+                <div className="flex items-center gap-5">
+                  <span
+                    className="orbit-slot"
+                    style={{ ['--pc' as string]: ORBIT.released.color, ['--d' as string]: `${12 + i * 3}s` }}
+                  >
+                    <span className="moon-track" aria-hidden />
+                    <AppIcon id={p.id} name={p.name} icon={p.icon} size="h-14 w-14" />
+                  </span>
                   <div className="min-w-0">
                     <h4 className="text-lg font-semibold">{p.name}</h4>
                     <p className="text-sm text-muted">{p.kind}</p>
@@ -108,15 +141,15 @@ export default function Projects() {
 
         {review.length > 0 && (
           <>
-            <h3 className="mt-14 text-xl font-semibold">Google Play 검토 중</h3>
+            <Orbit no="04" code="AWAITING LAUNCH" color={ORBIT.building.color} title="Google Play 검토 중" />
             <Rows items={review} />
           </>
         )}
 
-        <h3 className="mt-14 text-xl font-semibold">개발·테스트 중</h3>
+        <Orbit no="04" code="UNDER CONSTRUCTION" color={ORBIT.building.color} title="개발·테스트 중" />
         <Rows items={making} />
 
-        <h3 className="mt-14 text-xl font-semibold">이전 작업</h3>
+        <Orbit no="··" code="DRIFTING" color="#5d636c" title="이전 작업" />
         <Rows items={past} />
 
         <a

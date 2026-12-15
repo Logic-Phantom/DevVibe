@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Brand, Line } from './Icons';
+import { Brand } from './Icons';
 
 const nav = [
   { href: '#automation', label: '자동화' },
@@ -14,31 +14,6 @@ const nav = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(false);
-
-  useEffect(() => setDark(document.documentElement.dataset.theme === 'dark'), []);
-
-  const toggleTheme = () => {
-    const next = !dark;
-    setDark(next);
-    if (next) document.documentElement.dataset.theme = 'dark';
-    else delete document.documentElement.dataset.theme;
-    try {
-      localStorage.setItem('theme', next ? 'dark' : 'light');
-    } catch {}
-  };
-
-  const themeButton = (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={dark ? '밝은 화면으로' : '어두운 화면으로'}
-      className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
-    >
-      <Line name={dark ? 'sun' : 'moon'} className="h-5 w-5" />
-    </button>
-  );
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -56,7 +31,7 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
-        scrolled || open ? 'border-line bg-bg' : 'on-dark border-transparent bg-transparent'
+        scrolled || open ? 'border-line bg-[rgba(255,255,255,0.95)] backdrop-blur-md' : 'on-dark border-transparent bg-transparent'
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between">
@@ -79,11 +54,9 @@ export default function Header() {
           >
             <Brand name="github" /> GitHub
           </a>
-          <span className="-ml-4">{themeButton}</span>
         </nav>
 
         <div className="-mr-2 flex items-center md:hidden">
-        {themeButton}
         <button
           type="button"
           className="flex h-11 w-11 items-center justify-center"
@@ -111,13 +84,14 @@ export default function Header() {
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 bg-bg md:hidden">
           <nav className="wrap flex flex-col pt-6" aria-label="모바일 메뉴">
-            {nav.map((item) => (
+            {nav.map((item, i) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line py-5 text-2xl font-medium tracking-[-0.02em]"
+                className="flex items-baseline gap-4 border-b border-line py-5 text-2xl font-medium tracking-[-0.02em]"
               >
+                <span className="kicker text-hud">0{i + 1}</span>
                 {item.label}
               </a>
             ))}

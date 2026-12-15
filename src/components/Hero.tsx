@@ -1,17 +1,13 @@
 import { building, released, repoUrl } from '@/data/projects';
 import { automationCount, briefings, operations, publishers, stats, type AutomationItem } from '@/data/automations';
 import { CountUp } from './Charts';
+import { ORBIT } from '@/data/space';
 import Orbit, { type OrbitBody, type OrbitRing } from './Orbit';
 
 const enter = (i: number) => ({ 'data-enter': true, style: { '--i': i } as React.CSSProperties });
 
 // 가운데(나)에서 가까운 궤도일수록 매일 돌아가는 일입니다.
-const rings: OrbitRing[] = [
-  { label: '콘텐츠 자동 게시', color: '#d9a441' },
-  { label: '브리핑·운영 자동화', color: '#6f93d8' },
-  { label: '토스에 출시한 앱', color: '#5fb88a' },
-  { label: '검토·개발 중인 앱', color: '#9aa3ad' },
-];
+const rings: OrbitRing[] = [ORBIT.publish, ORBIT.ops, ORBIT.released, ORBIT.building];
 
 const fromAuto = (a: AutomationItem, ring: number): OrbitBody => ({
   id: a.id,

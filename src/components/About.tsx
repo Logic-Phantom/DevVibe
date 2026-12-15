@@ -1,3 +1,5 @@
+import SectionHead from './SectionHead';
+
 const principles = [
   {
     title: 'AI는 만들고, 검사는 코드가 한다',
@@ -21,20 +23,34 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <div>
-          <h2 className="h2">일하는 방식</h2>
-          <p className="mt-4 max-w-sm leading-relaxed text-muted">
-            Java·Spring과 웹 개발로 실무를 시작했습니다. 지금은 AI와 함께 만들고, 결과를 검사하고 운영하는 과정까지 자동화합니다.
-          </p>
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <SectionHead id="about" title="일하는 방식" planets={['#c9741c']} meta={`${principles.length} RULES`}>
+            <p className="mt-4 max-w-sm leading-relaxed text-muted">
+              Java·Spring과 웹 개발로 실무를 시작했습니다. 지금은 AI와 함께 만들고, 결과를 검사하고 운영하는 과정까지 자동화합니다.
+            </p>
+          </SectionHead>
         </div>
-        <ul className="border-t border-line">
-          {principles.map((p) => (
-            <li key={p.title} className="border-b border-line py-7">
-              <h3 className="text-lg font-semibold">{p.title}</h3>
-              <p className="mt-2 max-w-2xl leading-relaxed text-muted">{p.body}</p>
+        {/* 원칙 하나 = 항로의 한 지점. 왼쪽 점선이 항로입니다. */}
+        <ol className="relative">
+          <span className="absolute bottom-6 left-[15px] top-6 border-l border-dashed border-line-strong" aria-hidden />
+          {principles.map((p, i) => (
+            <li
+              key={p.title}
+              className="relative grid grid-cols-[32px_1fr] gap-x-6 pb-12 last:pb-0"
+              data-reveal
+              style={{ '--i': i } as React.CSSProperties}
+            >
+              <span className="relative mt-0.5 flex h-8 w-8 items-center justify-center rounded-full border border-hud bg-bg">
+                <span className="mono text-[11px] text-hud">{String(i + 1).padStart(2, '0')}</span>
+              </span>
+              <div>
+                <p className="kicker">WAYPOINT {String(i + 1).padStart(2, '0')}</p>
+                <h3 className="mt-1.5 text-lg font-semibold">{p.title}</h3>
+                <p className="mt-2 max-w-2xl leading-relaxed text-muted">{p.body}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

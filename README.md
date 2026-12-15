@@ -13,7 +13,7 @@ AI를 활용하는 개발자 임채명의 포트폴리오입니다. 자동화 �
 - 매일 한 번 클라우드 에이전트(Claude Code 루틴)가 GitHub 저장소 README를 읽고 `projects.ts`를 갱신해 `master`에 푸시하면 Vercel이 다시 배포합니다. 규칙은 [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md).
 - 차트는 저장된 기록을 보여 줍니다. 새 숫자로 바꾸려면 `gh`에 로그인한 PC에서 `node scripts/update-automation-stats.mjs`를 실행하고 커밋합니다. 어제까지 30일을 셉니다.
 - 프로젝트 소개 문구는 각 저장소 README에서 옮겨 `src/data/projects.ts`에 둡니다. 앱 아이콘은 각 저장소의 아이콘을 160px WebP로 줄여 `public/apps/<id>.webp`에 둡니다.
-- 기본은 밝은 화면이고, 헤더 버튼으로 어두운 화면을 고를 수 있습니다(`localStorage.theme`, `<html data-theme="dark">`).
+- 첫 화면과 맨 아래 지평선은 어두운 우주, 그 사이 섹션은 흰 바탕의 청사진입니다. 첫 화면 궤도의 네 색(`src/data/space.ts`)을 아래 섹션 머리말·작은 행성에도 씁니다.
 - 연락 폼은 `/api/contact`(nodemailer)로 메일을 보냅니다. `NAVER_APP_PASSWORD`(필요하면 `NAVER_USER`) 환경 변수가 필요합니다.
 - `public/sw.js` 서비스 워커와 `public/manifest.json`으로 홈 화면에 추가할 수 있습니다. 페이지는 네트워크 우선이라 내용 갱신에는 캐시 버전을 올릴 필요가 없고, `sw.js` 자체를 바꿀 때만 `CACHE_NAME`을 올립니다.
 
@@ -28,18 +28,21 @@ src/
 │   └── api/contact/route.ts
 ├── components/
 │   ├── Header.tsx          # 고정 헤더, 모바일 전체 화면 메뉴 (client)
+│   ├── Space.tsx           # 별 배경, 스크롤 등장, 오른쪽 섹션 항로 (client)
+│   ├── SectionHead.tsx     # 섹션 머리말: 작은 행성 + 구역 번호 + 치수선
 │   ├── Hero.tsx            # 첫 화면: 소개, 핵심 숫자, 하루 일정
 │   ├── Automation.tsx      # 대표 자동화, 차트, 자동화 목록
 │   ├── Charts.tsx          # 게시 기록, 실행 결과, 하루 일정, 앱 단계 차트
 │   ├── Icons.tsx           # 로고·선 아이콘·앱 아이콘
 │   ├── Projects.tsx        # 앱: 출시 / Google Play 검토 중 / 개발 중 / 이전 작업
 │   ├── About.tsx           # 일하는 방식
-│   ├── Skills.tsx          # 스택과 실제 쓰는 저장소
+│   ├── Skills.tsx          # 스택과 실제 쓰는 저장소, 묶음별 별자리 (client)
 │   ├── Contact.tsx         # 연락처 + 메일 폼 (client)
 │   └── Footer.tsx
 └── data/
     ├── projects.ts         # 앱·공개 자동화 — 매일 자동 갱신 대상
     ├── automations.ts      # 비공개 자동화, 예약 시각
+    ├── space.ts            # 궤도 색, 섹션 번호
     └── automation-stats.json # 차트 숫자(스크립트가 만듦)
 scripts/list-repos.mjs      # 저장소 목록 (API 없이 github.com 공개 페이지)
 scripts/update-automation-stats.mjs # 차트 숫자 갱신(gh 로그인 필요)
@@ -51,8 +54,8 @@ docs/AUTO_UPDATE.md         # 매일 자동 갱신 규칙
 
 [taste-skill](https://github.com/Leonxlnx/taste-skill)의 규칙을 참고했습니다.
 
-- 색은 `globals.css`의 `:root`·`[data-theme=dark]` 토큰에서만 정합니다. 흑백을 기본으로 하고, 파랑은 차트에만 씁니다. 보라색·그라디언트 텍스트·글로우는 쓰지 않습니다.
-- 첫 화면만 한 번 들어오고(`data-enter`), 스크롤에 따라 움직이는 효과는 없습니다. 카드 대신 선과 여백으로 나눕니다. `prefers-reduced-motion`이면 모든 움직임을 끕니다.
+- 색은 `globals.css`의 `:root` 토큰에서만 정합니다. 파랑(`--data`)은 차트에, 청사진 파랑(`--hud`)은 틀 모서리·치수선·작은 표기에만 씁니다. 보라색·그라디언트 텍스트는 쓰지 않습니다.
+- 첫 화면은 한 번 들어오고(`data-enter`), 아래 섹션은 화면에 들어올 때 떠오릅니다(`data-reveal`, `Space.tsx`의 `Reveal`). 페이지 뒤에는 별과 파편이 스크롤 깊이에 따라 다르게 움직이고(`SpaceBackdrop`), 넓은 화면 오른쪽에 섹션 항로(`Trajectory`)가 보입니다. 묶음은 네 모서리 꺾쇠 틀(`.hud`)로 나눕니다. `prefers-reduced-motion`이면 모든 움직임을 끕니다.
 - 숙련도 퍼센트, 꾸며 낸 숫자는 넣지 않습니다. 화면의 숫자는 저장소 README와 실제 게시·실행 기록에서 확인한 값입니다.
 - 키보드 포커스는 모든 요소에서 강조색 테두리(`:focus-visible`)로 보입니다. 입력칸도 테두리를 지우지 않습니다.
 
