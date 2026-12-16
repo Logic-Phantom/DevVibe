@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-09 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-16 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -236,12 +236,25 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '여러 GitHub 저장소와 자동화 작업을 한곳에서 감시·운영하고, 매일 오전 8시(한국 시간) 카카오톡 나와의 채팅으로 운영 보고서를 보내는 개인용 관제 시스템입니다.',
-    facts: ['GitHub Actions 실행 폴링', '이상 징후 감지 · 장애 분석 · 복구 Runbook', '테스트 200개 · E2E 26개'],
+    facts: ['GitHub Actions 실행 폴링', '이상 징후 감지 · 장애 분석 · 복구 Runbook', '테스트 206개 · E2E 26개'],
     stack: ['React 19', 'Cloudflare Workers', 'D1'],
     status: 'building',
     statusNote: '개인 운영 중 · 정기 보고서 수신 확인 전',
     automation: true,
     icon: true,
+  },
+  {
+    id: 'rang',
+    repo: 'Rang',
+    name: '랭',
+    kind: '개인 비서',
+    platform: '웹',
+    summary:
+      '아침 브리핑·고정비·시세·청약·HQ 상태를 묻고 리마인더를 맡기는 개인 비서입니다. 흑백 3D 두상 화면이 듣고 생각하고 말하며, 위험한 일은 승인 카드로 확인받습니다.',
+    facts: ['도구 16개 · 승인 정책 A0~A4', '웹 푸시·카카오 알림 · PWA', '테스트 114개'],
+    stack: ['React 19', 'three.js', 'Cloudflare Workers'],
+    status: 'building',
+    statusNote: '배포됨 · 휴대폰 실기기 미확인',
   },
   {
     id: 'issueflow',
