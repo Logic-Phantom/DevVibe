@@ -350,7 +350,7 @@ export const earlier: Project[] = [
     kind: '기술 블로그',
     platform: '웹',
     summary:
-      '매일 12:17에 기술 글과 썸네일을 만들고, 검사를 통과한 글만 발행하는 블로그입니다.',
+      '매일 새벽에 기술 글과 썸네일을 만들고, 검사를 통과한 글만 발행하는 블로그입니다.',
     facts: ['실패하면 그날 다시 시도', '썸네일 디자인을 돌려 가며 사용'],
     stack: ['Python', 'Gemini', 'Gatsby'],
     status: 'live',

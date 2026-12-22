@@ -117,9 +117,9 @@ export const publishers: Publisher[] = [
     name: 'TechLog',
     channel: '기술 블로그',
     platform: 'gatsby',
-    time: '12:17',
+    time: '00:17',
     summary:
-      '매일 점심에 기술 글과 썸네일을 만들고, 검사를 통과한 글만 블로그에 발행합니다. 글마다 조회수도 볼 수 있습니다.',
+      '매일 새벽에 기술 글과 썸네일을 만들고, 검사를 통과한 글만 블로그에 발행합니다. 글마다 조회수도 볼 수 있습니다.',
     steps: [
       { icon: 'search', label: '주제 선정' },
       { icon: 'file-text', label: '글 작성' },
@@ -151,7 +151,7 @@ export interface AutomationItem {
 const view: Record<string, { time: string; brand: string }> = {
   issueflow: { time: '07:00', brand: 'threads' },
   'haru-discovery': { time: '07:00', brand: 'facebook' },
-  techlog: { time: '12:17', brand: 'gatsby' },
+  techlog: { time: '00:17', brand: 'gatsby' },
   cloudrepo: { time: '03:30', brand: 'googledrive' },
   automatehq: { time: '08:00', brand: 'cloudflare' },
   autodesk: { time: '상시', brand: 'tauri' },
@@ -202,13 +202,13 @@ export const briefings: AutomationItem[] = [
     '아침 브리핑',
     '하루 한 건 알림',
     '아래 네 가지 소식을 모아 짧은 카톡 한 건으로 보내고, 자세한 내용은 링크로 열어 봅니다.',
-    '07:12',
+    '07:02',
     '개인 운영 중',
   ),
-  brief('jarvis', '자비스', '날씨·뉴스', '오늘 날씨와 옷차림, 우산이 필요한지, 최근 주요 뉴스를 정리합니다.', '06:47'),
-  brief('subscriptionradar', '서울청약알리미', '청약', '서울 아파트 청약 소식을 모으고 내가 넣을 수 있는지 알려 줍니다.', '06:55'),
-  brief('fixedcost', '고정비 레이더', '가계', '메일에서 공과금과 구독료, 곧 나갈 돈을 찾아 모읍니다.', '06:55'),
-  brief('chiply', 'CHIPLY', '반도체·증시', '간밤의 미국 증시와 반도체 뉴스를 출처와 함께 정리합니다.', '06:56'),
+  brief('jarvis', '자비스', '날씨·뉴스', '오늘 날씨와 옷차림, 우산이 필요한지, 최근 주요 뉴스를 정리합니다.', '06:50'),
+  brief('subscriptionradar', '서울청약알리미', '청약', '서울 아파트 청약 소식을 모으고 내가 넣을 수 있는지 알려 줍니다.', '06:50'),
+  brief('fixedcost', '고정비 레이더', '가계', '메일에서 공과금과 구독료, 곧 나갈 돈을 찾아 모읍니다.', '06:50'),
+  brief('chiply', 'CHIPLY', '반도체·증시', '간밤의 미국 증시와 반도체 뉴스를 출처와 함께 정리합니다.', '06:50'),
 ];
 
 // 아침 브리핑 허브의 설계. 대시보드 주소와 열쇠는 개인 금액이 담긴 페이지라 적지 않습니다.
