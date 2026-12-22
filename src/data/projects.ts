@@ -242,6 +242,7 @@ export const building: Project[] = [
     stack: ['TypeScript', 'Three.js', 'Transformers.js'],
     status: 'building',
     statusNote: '0.1.0 · 휴대폰 실기기 미확인',
+    icon: true,
   },
   {
     id: 'automatehq',
