@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="on-dark relative -mt-16 sm:-mt-24">
       <div className="wrap flex flex-col gap-3 pb-10 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} 임채명 · Forest_LIM</p>
-        <p className="mono text-[11px]">Next.js · Vercel · 프로젝트 정보는 GitHub README 기준</p>
+        <p className="mono text-[11px]">Next.js · Vercel · 프로젝트 정보는 매일 GitHub에서 갱신</p>
         <a href="#top" className="link self-start text-muted sm:self-auto">
           맨 위로
         </a>

@@ -4,8 +4,9 @@ import { StageBar } from './Charts';
 import { AppIcon, Brand, Line } from './Icons';
 import SectionHead from './SectionHead';
 
-// 자동화와 랭(spotlight)은 위 섹션에서 보여 주므로 여기서는 뺍니다.
-const apps = building.filter((p) => !p.automation && !p.spotlight);
+// 자동화는 위 섹션에서 보여 주므로 여기서는 뺍니다. spotlight(랭)는 목록 대신 맨 위 카드로 보여 줍니다.
+const apps = building.filter((p) => !p.automation);
+const spotlight = apps.find((p) => p.spotlight);
 const review = apps.filter((p) => p.status === 'review');
 const making = apps.filter((p) => p.status !== 'review');
 const past = earlier.filter((p) => !p.automation);
@@ -55,6 +56,43 @@ function Rows({ items }: { items: Project[] }) {
   );
 }
 
+// 앱 카드 안쪽. 출시한 앱과 랭이 같은 모양을 씁니다.
+function Card({ p, color, turn }: { p: Project; color: string; turn: number }) {
+  return (
+    <article className="flex h-full flex-col">
+      <div className="flex items-center gap-5">
+        <span
+          className="orbit-slot"
+          style={{ ['--pc' as string]: color, ['--d' as string]: `${turn}s` }}
+        >
+          <span className="moon-track" aria-hidden />
+          <AppIcon id={p.id} name={p.name} icon={p.icon} size="h-14 w-14" />
+        </span>
+        <div className="min-w-0">
+          <h4 className="text-lg font-semibold">{p.name}</h4>
+          <p className="text-sm text-muted">{p.kind}</p>
+        </div>
+      </div>
+      <div className="mt-4">
+        <Status p={p} />
+      </div>
+      <p className="mt-2 leading-relaxed text-muted">{p.summary}</p>
+      <p className="mb-5 mt-3 text-sm text-muted">{p.facts.join(' · ')}</p>
+      <div className="mt-auto flex flex-wrap items-baseline justify-between gap-3">
+        <span className="text-sm text-faint">{p.stack.join(' · ')}</span>
+        <a
+          href={repoUrl(p.repo)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link inline-flex items-center gap-1.5 text-sm"
+        >
+          <Brand name="github" className="h-3.5 w-3.5" /> GitHub
+        </a>
+      </div>
+    </article>
+  );
+}
+
 // 묶음 머리말: 이 묶음이 첫 화면의 몇 번째 궤도인지 함께 적습니다.
 function Orbit({ no, code, color, title }: { no: string; code: string; color: string; title: string }) {
   return (
@@ -80,7 +118,7 @@ export default function Projects() {
             meta={`${released.length + apps.length} BODIES`}
           >
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-              지금 출시한 앱은 토스 미니앱 {released.length}개입니다. Google Play 앱은 아직 출시 전입니다. 랭은 위에서 따로 소개했습니다.
+              지금 출시한 앱은 토스 미니앱 {released.length}개입니다. Google Play 앱 {review.length}개는 검토 중입니다.
             </p>
           </SectionHead>
           <div data-reveal style={{ '--i': 1 } as React.CSSProperties}>
@@ -94,6 +132,12 @@ export default function Projects() {
           </div>
         </div>
 
+        {spotlight && (
+          <div id={`app-${spotlight.id}`} className="hud mt-14 scroll-mt-24 p-6" data-reveal>
+            <Card p={spotlight} color={ORBIT.building.color} turn={14} />
+          </div>
+        )}
+
         <Orbit no="03" code="LAUNCHED" color={ORBIT.released.color} title="출시" />
         <ul className="mt-6 grid gap-6 md:grid-cols-2">
           {released.map((p, i) => (
@@ -104,37 +148,7 @@ export default function Projects() {
               data-reveal
               style={{ '--i': i % 2 } as React.CSSProperties}
             >
-              <article className="flex h-full flex-col">
-                <div className="flex items-center gap-5">
-                  <span
-                    className="orbit-slot"
-                    style={{ ['--pc' as string]: ORBIT.released.color, ['--d' as string]: `${12 + i * 3}s` }}
-                  >
-                    <span className="moon-track" aria-hidden />
-                    <AppIcon id={p.id} name={p.name} icon={p.icon} size="h-14 w-14" />
-                  </span>
-                  <div className="min-w-0">
-                    <h4 className="text-lg font-semibold">{p.name}</h4>
-                    <p className="text-sm text-muted">{p.kind}</p>
-                  </div>
-                </div>
-                <div className="mt-4">
-                  <Status p={p} />
-                </div>
-                <p className="mt-2 leading-relaxed text-muted">{p.summary}</p>
-                <p className="mb-5 mt-3 text-sm text-muted">{p.facts.join(' · ')}</p>
-                <div className="mt-auto flex flex-wrap items-baseline justify-between gap-3">
-                  <span className="text-sm text-faint">{p.stack.join(' · ')}</span>
-                  <a
-                    href={repoUrl(p.repo)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link inline-flex items-center gap-1.5 text-sm"
-                  >
-                    <Brand name="github" className="h-3.5 w-3.5" /> GitHub
-                  </a>
-                </div>
-              </article>
+              <Card p={p} color={ORBIT.released.color} turn={12 + i * 3} />
             </li>
           ))}
         </ul>
@@ -147,7 +161,7 @@ export default function Projects() {
         )}
 
         <Orbit no="04" code="UNDER CONSTRUCTION" color={ORBIT.building.color} title="개발·테스트 중" />
-        <Rows items={making} />
+        <Rows items={making.filter((p) => !p.spotlight)} />
 
         <Orbit no="··" code="DRIFTING" color="#5d636c" title="이전 작업" />
         <Rows items={past} />

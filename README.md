@@ -9,11 +9,11 @@ AI를 활용하는 개발자 임채명의 포트폴리오입니다. 자동화 �
 
 ## 동작 방식
 
-- 페이지는 빌드할 때 정적으로 만들어집니다. 앱과 공개 자동화 내용은 `src/data/projects.ts`, 랭 전용 섹션의 설명은 `src/data/rang.ts`, 비공개 자동화는 `src/data/automations.ts`, 차트 숫자는 `src/data/automation-stats.json`에서 옵니다.
+- 페이지는 빌드할 때 정적으로 만들어집니다. 앱과 공개 자동화 내용은 `src/data/projects.ts`, 비공개 자동화는 `src/data/automations.ts`, 차트 숫자는 `src/data/automation-stats.json`에서 옵니다.
 - 매일 한 번 클라우드 에이전트(Claude Code 루틴)가 GitHub 저장소 README를 읽고 `projects.ts`를 갱신해 `master`에 푸시하면 Vercel이 다시 배포합니다. 규칙은 [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md).
 - 차트는 저장된 기록을 보여 줍니다. 새 숫자로 바꾸려면 `gh`에 로그인한 PC에서 `node scripts/update-automation-stats.mjs`를 실행하고 커밋합니다. 어제까지 30일을 셉니다.
 - 프로젝트 소개 문구는 각 저장소 README에서 옮겨 `src/data/projects.ts`에 둡니다. 앱 아이콘은 각 저장소의 아이콘을 160px WebP로 줄여 `public/apps/<id>.webp`에 둡니다. Digital Memory 아이콘은 이 저장소에서 그렸고 원본은 `assets/icons/digitalmemory.svg`입니다.
-- 첫 화면과 맨 아래 지평선은 어두운 우주, 그 사이 섹션은 흰 바탕의 청사진입니다. 랭 섹션만 랭 앱처럼 검은 바탕에 흑백입니다(`.rang`). 첫 화면 궤도의 네 색(`src/data/space.ts`)을 아래 섹션 머리말·작은 행성에도 씁니다.
+- 첫 화면과 맨 아래 지평선은 어두운 우주, 그 사이 섹션은 흰 바탕의 청사진입니다. 첫 화면 궤도의 네 색(`src/data/space.ts`)을 아래 섹션 머리말·작은 행성에도 씁니다.
 - 연락 폼은 `/api/contact`(nodemailer)로 메일을 보냅니다. `NAVER_APP_PASSWORD`(필요하면 `NAVER_USER`) 환경 변수가 필요합니다.
 - `public/sw.js` 서비스 워커와 `public/manifest.json`으로 홈 화면에 추가할 수 있습니다. 페이지는 네트워크 우선이라 내용 갱신에는 캐시 버전을 올릴 필요가 없고, `sw.js` 자체를 바꿀 때만 `CACHE_NAME`을 올립니다.
 
@@ -34,8 +34,6 @@ src/
 │   ├── Automation.tsx      # 대표 자동화, 차트, 자동화 목록
 │   ├── Charts.tsx          # 게시 기록, 실행 결과, 하루 일정, 앱 단계 차트
 │   ├── Icons.tsx           # 로고·선 아이콘·앱 아이콘
-│   ├── Rang.tsx            # 랭 전용 섹션: 소개, 요청 하나의 흐름, 승인 등급, 할 수 있는 일, 버전
-│   ├── RangFace.tsx        # 랭 두상의 여섯 상태 고르기 (client)
 │   ├── Projects.tsx        # 앱: 출시 / Google Play 검토 중 / 개발 중 / 이전 작업
 │   ├── About.tsx           # 일하는 방식
 │   ├── Skills.tsx          # 스택과 실제 쓰는 저장소, 묶음별 별자리 (client)
@@ -43,7 +41,6 @@ src/
 │   └── Footer.tsx
 └── data/
     ├── projects.ts         # 앱·공개 자동화 — 매일 자동 갱신 대상
-    ├── rang.ts             # 랭 전용 섹션 설명(숫자는 projects.ts에서)
     ├── automations.ts      # 비공개 자동화, 예약 시각
     ├── space.ts            # 궤도 색, 섹션 번호
     └── automation-stats.json # 차트 숫자(스크립트가 만듦)
@@ -71,6 +68,18 @@ npm run build
 ```
 
 ## 작업 내역
+
+### 2026-12-22 — 설명 글을 쉬운 말로
+
+- 앱·자동화 소개를 개발자가 아닌 방문자도 읽을 수 있게 고침. 테스트 개수, RLS·폴링·암호화 방식 같은 개발 용어는 뺌(기술 이름은 스택 줄에만 남김)
+- 같은 기준을 `docs/AUTO_UPDATE.md`에 적어 매일 자동 갱신도 따르게 함
+- 연락 폼이 실패하면 서버 오류 문구 대신 이메일로 보내 달라는 안내만 보여 줌
+
+### 2026-12-22 — 랭 카드로 간소화
+
+- 아래의 랭 전용 섹션이 너무 길어, 앱 섹션 맨 위의 카드 한 장으로 줄임. 메뉴·항로의 랭 항목과 상세 설명(`rang.ts`)·화면 사진을 지움
+- 카드는 출시 앱과 같은 모양(`Projects.tsx`의 `Card`)을 씀. 랭 아이콘의 두상은 Lee Perry-Smith의 머리 스캔(CC BY 3.0)이 바탕
+- 카드 내용은 모두 `projects.ts`에서 읽어 매일 자동 갱신이 그대로 반영됨
 
 ### 2026-12-22 — 랭 전용 섹션, 자동 갱신 점검
 

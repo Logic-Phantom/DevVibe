@@ -9,9 +9,8 @@ export const ORBIT = {
 // 오른쪽 항로 표시와 섹션 머리말이 같은 순서를 씁니다.
 export const SECTORS = [
   { id: 'automation', no: '01', code: 'AUTOMATION', label: '자동화' },
-  { id: 'rang', no: '02', code: 'RANG', label: '랭' },
-  { id: 'work', no: '03', code: 'APPS', label: '앱' },
-  { id: 'about', no: '04', code: 'FLIGHT RULES', label: '일하는 방식' },
-  { id: 'stack', no: '05', code: 'CONSTELLATION', label: '스택' },
-  { id: 'contact', no: '06', code: 'TRANSMISSION', label: '연락' },
+  { id: 'work', no: '02', code: 'APPS', label: '앱' },
+  { id: 'about', no: '03', code: 'FLIGHT RULES', label: '일하는 방식' },
+  { id: 'stack', no: '04', code: 'CONSTELLATION', label: '스택' },
+  { id: 'contact', no: '05', code: 'TRANSMISSION', label: '연락' },
 ] as const;

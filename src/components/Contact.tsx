@@ -36,14 +36,12 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || '전송하지 못했습니다. 이메일로 직접 보내 주세요.');
-      }
+      if (!res.ok) throw new Error(String(res.status));
       setForm(empty);
       setState('sent');
-    } catch (err) {
-      setError(err instanceof Error ? err.message : '전송하지 못했습니다.');
+    } catch {
+      // 서버 오류 내용은 방문자에게 도움이 되지 않으므로 보여 주지 않습니다.
+      setError('전송하지 못했습니다. 이메일로 직접 보내 주세요.');
       setState('idle');
     }
   };
@@ -88,7 +86,7 @@ export default function Contact() {
           </p>
           {state === 'sent' ? (
             <div className="flex min-h-[22rem] flex-col justify-center" role="status">
-              <p className="text-xl font-medium">메시지를 받았습니다.</p>
+              <p className="text-xl font-medium">메시지를 보냈습니다.</p>
               <p className="mt-2 text-muted">적어 주신 이메일로 답장 드리겠습니다.</p>
               <button type="button" className="btn-ghost mt-8 self-start" onClick={() => setState('idle')}>
                 메시지 하나 더 쓰기

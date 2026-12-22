@@ -84,7 +84,7 @@ export default function Automation() {
             meta={`${publishers.length + briefings.length + operations.length} BODIES`}
           >
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
-              글과 영상을 만들고 검사해서 플랫폼에 올리는 일까지 이어서 처리합니다. 대부분 GitHub Actions에서 돌아 PC를 꺼 두어도 됩니다.
+              글과 영상을 만들고, 검사하고, 올리는 일까지 자동으로 이어집니다. 대부분 클라우드에서 돌아서 PC를 꺼 두어도 됩니다.
             </p>
             <p className="kicker mt-8 flex items-center gap-2">
               <span className="planet h-2.5 w-2.5" style={{ ['--pc' as string]: ORBIT.publish.color }} aria-hidden />
@@ -174,11 +174,11 @@ export default function Automation() {
         <Group
           title="아침 브리핑"
           code="BRIEFING"
-          note="네 서비스의 결과를 허브가 모아 카톡 1건과 암호화 대시보드로 보냅니다. 비공개로 운영합니다."
+          note="네 가지 소식을 모아 매일 아침 카톡 한 건으로 받습니다. 개인용이라 공개하지 않습니다."
           items={briefings}
           facts={hubFacts}
         />
-        <Group title="운영과 백업" code="OPERATIONS" note="자동화가 멈추지 않았는지 살피고, 저장소와 파일을 지킵니다." items={operations} />
+        <Group title="운영과 백업" code="OPERATIONS" note="자동화가 멈추지 않았는지 살피고, 코드와 파일을 백업합니다." items={operations} />
       </div>
     </section>
   );

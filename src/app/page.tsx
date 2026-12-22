@@ -1,7 +1,6 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Automation from '@/components/Automation';
-import Rang from '@/components/Rang';
 import Projects from '@/components/Projects';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
@@ -26,7 +25,6 @@ export default function Home() {
           />
         </div>
         <Automation />
-        <Rang />
         <Projects />
         <About />
         <Skills />

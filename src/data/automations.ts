@@ -37,8 +37,8 @@ export const publishers: Publisher[] = [
     ],
     facts: [
       '품질 검사에 실패하면 업로드하지 않음',
-      '영상마다 손그림 화풍을 무작위로 선택',
-      '채널 게시글은 본문과 이미지까지 자동 생성(등록 API는 YouTube 승인 필요)',
+      '영상마다 다른 손그림 화풍',
+      '채널 게시글은 글과 이미지까지 자동으로 준비',
     ],
     stack: ['Python', 'Gemini', 'FFmpeg', 'GitHub Actions'],
     link: { href: 'https://www.youtube.com/@strangerReocrd', label: 'YouTube 채널' },
@@ -60,7 +60,7 @@ export const publishers: Publisher[] = [
       { icon: 'upload', label: '게시' },
       { icon: 'chart-no-axes-column', label: '성과 수집' },
     ],
-    facts: ['상황극·사건파일·A냐 B냐·미래 시뮬레이션 네 형식', '릴스 업로드에 실패하면 카드뉴스로 대체'],
+    facts: ['상황극, 사건파일, A냐 B냐, 미래 상상 네 가지 형식', '릴스 업로드에 실패하면 카드뉴스로 대체'],
     stack: ['Python', 'Instagram API', 'FFmpeg', 'GitHub Actions'],
   },
   {
@@ -70,7 +70,7 @@ export const publishers: Publisher[] = [
     platform: 'threads',
     time: '07:00',
     summary:
-      '결혼·직장·세대·소비처럼 사람들이 토론할 만한 사회 이슈를 매일 하나 골라 글·이미지·카드뉴스·세로 영상 중 하나로 만들고, 품질·정책 검사를 통과한 것만 Threads에 올립니다.',
+      '결혼·직장·세대·소비처럼 사람들이 토론할 만한 사회 이슈를 매일 하나 골라 글·이미지·카드뉴스·세로 영상 중 하나로 만들고, 검사를 통과한 것만 Threads에 올립니다.',
     steps: [
       { icon: 'search', label: '뉴스 흐름' },
       { icon: 'chart-no-axes-column', label: '공식 통계' },
@@ -81,9 +81,9 @@ export const publishers: Publisher[] = [
       { icon: 'activity', label: '성과 수집' },
     ],
     facts: [
-      '숫자는 한국은행 ECOS 공식 통계만 쓰고, 출처 없는 수치는 막음',
-      '논쟁이 붙을 만한 날은 투표를 붙인 글로 게시',
-      '응답이 끊겨도 다시 보내지 않고 게시 상태를 조회해 중복 게시를 막음',
+      '숫자는 한국은행 공식 통계만 쓰고, 출처가 없으면 넣지 않음',
+      '의견이 갈릴 만한 주제에는 투표를 붙임',
+      '연결이 끊겨도 같은 글이 두 번 올라가지 않음',
     ],
     stack: ['Python', 'Gemini', 'Threads API', 'GitHub Actions'],
     link: { href: 'https://www.threads.com/@lim_loni', label: 'Threads 계정' },
@@ -95,7 +95,7 @@ export const publishers: Publisher[] = [
     platform: 'facebook',
     time: '07:00',
     summary:
-      '알아 두면 좋은 이야기와 세계은행 데이터를 카드뉴스로 만들어, 매일 아침 07:00에 Facebook에 올라가도록 한 달 치를 미리 예약합니다. 글은 출처의 실제 문장에 묶어 두어 사실을 지어낼 수 없습니다.',
+      '알아 두면 좋은 이야기와 세계은행 데이터를 카드뉴스로 만들어, 매일 아침 07:00에 Facebook에 올라가도록 한 달 치를 미리 예약합니다. 글은 출처에서 확인한 내용으로만 씁니다.',
     steps: [
       { icon: 'search', label: '주제 선정' },
       { icon: 'file-text', label: '출처 재확인' },
@@ -106,8 +106,8 @@ export const publishers: Publisher[] = [
       { icon: 'upload', label: '07:00 게시' },
     ],
     facts: [
-      '게시 전에 출처 페이지를 다시 열어 근거 문장이 남아 있는지 확인',
-      '나라 비교는 같은 연도의 세계은행 값끼리만',
+      '올리기 전에 출처를 다시 열어 내용이 맞는지 확인',
+      '나라끼리 비교할 때는 같은 해의 자료만 사용',
       '예약해 두므로 PC가 꺼져 있어도 게시',
     ],
     stack: ['Python', 'Playwright', 'World Bank API', 'GitHub Actions'],
@@ -119,17 +119,17 @@ export const publishers: Publisher[] = [
     platform: 'gatsby',
     time: '12:17',
     summary:
-      '매일 점심에 기술 글과 썸네일을 만들고, 품질·SEO 검사를 통과한 글만 Gatsby 블로그에 발행합니다. RSS와 사이트맵도 함께 갱신되고 조회수는 공개로 보여 줍니다.',
+      '매일 점심에 기술 글과 썸네일을 만들고, 검사를 통과한 글만 블로그에 발행합니다. 글마다 조회수도 볼 수 있습니다.',
     steps: [
       { icon: 'search', label: '주제 선정' },
       { icon: 'file-text', label: '글 작성' },
       { icon: 'image', label: '썸네일' },
-      { icon: 'shield-check', label: '품질·SEO 검사' },
+      { icon: 'shield-check', label: '품질 검사' },
       { icon: 'upload', label: '발행' },
-      { icon: 'layers', label: 'RSS·사이트맵' },
+      { icon: 'layers', label: '구독·검색 반영' },
       { icon: 'repeat', label: '실패 시 재시도' },
     ],
-    facts: ['썸네일 레이아웃 5종 × 테마 6종을 돌려 가며 사용', '실패하면 그날 안에 다시 시도', '발행 전 품질·SEO 검증'],
+    facts: ['썸네일 배치 5종과 색 6종을 돌려 가며 사용', '실패하면 그날 안에 다시 시도'],
     stack: ['Python', 'Gemini', 'Gatsby', 'GitHub Actions'],
     link: { href: 'https://logic-phantom.github.io/', label: '블로그' },
   },
@@ -182,7 +182,7 @@ const brief = (
   kind: string,
   summary: string,
   time: string,
-  note = '허브로 전달',
+  note = '아침 브리핑에 포함',
 ): AutomationItem => ({
   id,
   name,
@@ -200,22 +200,22 @@ export const briefings: AutomationItem[] = [
   brief(
     'morningbrief',
     '아침 브리핑',
-    '브리핑 허브',
-    '아래 네 서비스가 digest.v1 형식으로 남긴 결과를 07:15까지 기다려 모으고, 200자 이내 카톡 1건과 암호화 대시보드로 보냅니다.',
+    '하루 한 건 알림',
+    '아래 네 가지 소식을 모아 짧은 카톡 한 건으로 보내고, 자세한 내용은 링크로 열어 봅니다.',
     '07:12',
     '개인 운영 중',
   ),
-  brief('jarvis', '자비스', '날씨·뉴스', '날씨와 우산·옷차림, 최근 7일 주요 이슈를 정리합니다.', '06:47'),
-  brief('subscriptionradar', '서울청약알리미', '청약', '서울 아파트 청약을 모아 내 조건으로 자격을 판정합니다.', '06:55'),
-  brief('fixedcost', '고정비 레이더', '가계', '공과금·구독료·결제 예정을 메일에서 모읍니다. 허브에는 암호화해 넘깁니다.', '06:55'),
-  brief('chiply', 'CHIPLY', '반도체·증시', '간밤 미국 증시와 반도체 뉴스를 근거와 함께 정리합니다.', '06:56'),
+  brief('jarvis', '자비스', '날씨·뉴스', '오늘 날씨와 옷차림, 우산이 필요한지, 최근 주요 뉴스를 정리합니다.', '06:47'),
+  brief('subscriptionradar', '서울청약알리미', '청약', '서울 아파트 청약 소식을 모으고 내가 넣을 수 있는지 알려 줍니다.', '06:55'),
+  brief('fixedcost', '고정비 레이더', '가계', '메일에서 공과금과 구독료, 곧 나갈 돈을 찾아 모읍니다.', '06:55'),
+  brief('chiply', 'CHIPLY', '반도체·증시', '간밤의 미국 증시와 반도체 뉴스를 출처와 함께 정리합니다.', '06:56'),
 ];
 
 // 아침 브리핑 허브의 설계. 대시보드 주소와 열쇠는 개인 금액이 담긴 페이지라 적지 않습니다.
 export const hubFacts = [
-  '서비스마다 카톡을 보내던 것을 digest.v1 계약 하나로 묶어 하루 1건으로 줄임',
-  '대시보드는 페이지 전체를 AES-256-GCM으로 암호화하고 열쇠는 링크 fragment에만 둠, CSP는 해시로 허용한 인라인 스크립트만 실행(외부 요청 없음)',
-  '07:15 마감까지 30초 간격으로 수집하고, 늦게 온 결과는 백업 실행이 카톡 없이 대시보드만 다시 게시',
+  '따로따로 오던 카톡을 하루 한 건으로 줄였습니다.',
+  '금액이 담긴 상세 화면은 암호화해서, 카톡으로 받은 링크로만 열립니다.',
+  '늦게 도착한 소식은 카톡을 또 보내지 않고 상세 화면에만 더합니다.',
 ];
 
 export const automationCount = publishers.length + briefings.length + operations.length;

@@ -210,7 +210,7 @@ export function PostChart() {
       </ul>
 
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-xs text-muted">
-        <span>칸 하나가 게시물 하나입니다. 하루발견은 Facebook 예약 기준으로 셉니다.</span>
+        <span>칸 하나가 게시물 하나입니다. 하루발견은 예약한 날짜로 셉니다.</span>
         <button type="button" onClick={() => setTable((v) => !v)} className="link" aria-expanded={table}>
           {table ? '표 닫기' : '표로 보기'}
         </button>
@@ -258,7 +258,7 @@ export function RunBars() {
   const rate = (success / total) * 100;
   return (
     <figure ref={ref}>
-      <Head title="GitHub Actions 실행" note={period} />
+      <Head title="자동 실행 결과" note={period} />
       <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <p className="text-4xl font-semibold tracking-[-0.03em]">
           <CountUp value={rate} decimals={1} />
@@ -299,7 +299,7 @@ export function RunBars() {
       <figcaption className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
         <Key tone="bg-data" label="성공" />
         <Key tone="bg-fail" label="실패·취소" />
-        <span>직접 돌린 실행과, 이미 끝나서 건너뛴 실행도 포함합니다.</span>
+        <span>직접 실행한 것과, 이미 끝나서 건너뛴 것도 셉니다.</span>
       </figcaption>
     </figure>
   );

@@ -171,7 +171,6 @@ export function Trajectory() {
   const [active, setActive] = useState(-1);
   const [shown, setShown] = useState(false);
   const [marks, setMarks] = useState<number[]>([]);
-  const [dark, setDark] = useState(false);
 
   useEffect(() => {
     const update = () => {
@@ -185,10 +184,6 @@ export function Trajectory() {
       setProgress(Math.max(0, Math.min(1, (y - start) / span)));
       const tops = SECTORS.map((s) => document.getElementById(s.id)?.offsetTop ?? 0);
       setMarks(tops.map((top) => Math.max(0, Math.min(1, (top - window.innerHeight * 0.4 - start) / span))));
-      // 항로가 놓인 화면 가운데에 검은 섹션(랭)이 오면 밝은 색으로 바꿉니다.
-      const box = document.getElementById('rang')?.getBoundingClientRect();
-      const mid = window.innerHeight / 2;
-      setDark(Boolean(box && box.top < mid && box.bottom > mid));
       let a = -1;
       tops.forEach((top, i) => y + window.innerHeight * 0.4 >= top && (a = i));
       // 맨 아래에 닿으면 마지막 섹션(연락)이 짧아도 도착한 것으로 칩니다.
@@ -206,7 +201,7 @@ export function Trajectory() {
   return (
     <nav
       aria-label="섹션 항로"
-      className={`${dark ? 'on-dark' : ''} fixed right-5 top-1/2 z-40 hidden h-[52vh] -translate-y-1/2 transition-opacity duration-500 min-[1360px]:block ${
+      className={`fixed right-5 top-1/2 z-40 hidden h-[52vh] -translate-y-1/2 transition-opacity duration-500 min-[1360px]:block ${
         shown ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >

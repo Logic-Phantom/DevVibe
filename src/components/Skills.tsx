@@ -34,7 +34,7 @@ const groups = [
       { icon: 'instagram', name: 'Instagram', where: '팩폭선배' },
       { icon: 'threads', name: 'Threads', where: 'IssueFlow' },
       { icon: 'facebook', name: 'Facebook', where: '하루발견' },
-      { icon: 'kakaotalk', name: '카카오톡', where: '아침 브리핑 허브(하루 1건), 운영 보고서' },
+      { icon: 'kakaotalk', name: '카카오톡', where: '아침 브리핑, 운영 보고서' },
     ],
   },
   {
@@ -111,7 +111,7 @@ export default function Skills() {
           meta={`${groups.reduce((n, g) => n + g.items.length, 0)} STARS`}
         >
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-            숙련도 대신 실제 저장소에서 어디에 쓰고 있는지 적었습니다. 이름에 손을 올리면 별자리에서 위치를 보여 줍니다.
+            얼마나 잘하는지 대신, 실제로 어디에 쓰고 있는지 적었습니다. 이름에 손을 올리면 별자리에서 위치를 보여 줍니다.
           </p>
         </SectionHead>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
