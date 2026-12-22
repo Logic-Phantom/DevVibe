@@ -14,7 +14,7 @@ const groups = [
       { icon: 'githubactions', name: 'GitHub Actions', where: '예약 제작·게시, 백업, 테스트' },
       { icon: 'python', name: 'Python', where: '콘텐츠 제작, 브리핑, 데이터 수집' },
       { icon: 'ffmpeg', name: 'FFmpeg', where: '쇼츠·릴스 영상 제작' },
-      { icon: 'cloudflare', name: 'Cloudflare', where: 'AI Automation HQ, CHIPLY, 아침 브리핑' },
+      { icon: 'cloudflare', name: 'Cloudflare', where: '랭, AI Automation HQ, CHIPLY, 아침 브리핑' },
     ],
   },
   {

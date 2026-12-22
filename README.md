@@ -9,11 +9,11 @@ AI를 활용하는 개발자 임채명의 포트폴리오입니다. 자동화 �
 
 ## 동작 방식
 
-- 페이지는 빌드할 때 정적으로 만들어집니다. 앱과 공개 자동화 내용은 `src/data/projects.ts`, 비공개 자동화는 `src/data/automations.ts`, 차트 숫자는 `src/data/automation-stats.json`에서 옵니다.
+- 페이지는 빌드할 때 정적으로 만들어집니다. 앱과 공개 자동화 내용은 `src/data/projects.ts`, 랭 전용 섹션의 설명은 `src/data/rang.ts`, 비공개 자동화는 `src/data/automations.ts`, 차트 숫자는 `src/data/automation-stats.json`에서 옵니다.
 - 매일 한 번 클라우드 에이전트(Claude Code 루틴)가 GitHub 저장소 README를 읽고 `projects.ts`를 갱신해 `master`에 푸시하면 Vercel이 다시 배포합니다. 규칙은 [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md).
 - 차트는 저장된 기록을 보여 줍니다. 새 숫자로 바꾸려면 `gh`에 로그인한 PC에서 `node scripts/update-automation-stats.mjs`를 실행하고 커밋합니다. 어제까지 30일을 셉니다.
 - 프로젝트 소개 문구는 각 저장소 README에서 옮겨 `src/data/projects.ts`에 둡니다. 앱 아이콘은 각 저장소의 아이콘을 160px WebP로 줄여 `public/apps/<id>.webp`에 둡니다.
-- 첫 화면과 맨 아래 지평선은 어두운 우주, 그 사이 섹션은 흰 바탕의 청사진입니다. 첫 화면 궤도의 네 색(`src/data/space.ts`)을 아래 섹션 머리말·작은 행성에도 씁니다.
+- 첫 화면과 맨 아래 지평선은 어두운 우주, 그 사이 섹션은 흰 바탕의 청사진입니다. 랭 섹션만 랭 앱처럼 검은 바탕에 흑백입니다(`.rang`). 첫 화면 궤도의 네 색(`src/data/space.ts`)을 아래 섹션 머리말·작은 행성에도 씁니다.
 - 연락 폼은 `/api/contact`(nodemailer)로 메일을 보냅니다. `NAVER_APP_PASSWORD`(필요하면 `NAVER_USER`) 환경 변수가 필요합니다.
 - `public/sw.js` 서비스 워커와 `public/manifest.json`으로 홈 화면에 추가할 수 있습니다. 페이지는 네트워크 우선이라 내용 갱신에는 캐시 버전을 올릴 필요가 없고, `sw.js` 자체를 바꿀 때만 `CACHE_NAME`을 올립니다.
 
@@ -34,6 +34,8 @@ src/
 │   ├── Automation.tsx      # 대표 자동화, 차트, 자동화 목록
 │   ├── Charts.tsx          # 게시 기록, 실행 결과, 하루 일정, 앱 단계 차트
 │   ├── Icons.tsx           # 로고·선 아이콘·앱 아이콘
+│   ├── Rang.tsx            # 랭 전용 섹션: 소개, 요청 하나의 흐름, 승인 등급, 할 수 있는 일, 버전
+│   ├── RangFace.tsx        # 랭 두상의 여섯 상태 고르기 (client)
 │   ├── Projects.tsx        # 앱: 출시 / Google Play 검토 중 / 개발 중 / 이전 작업
 │   ├── About.tsx           # 일하는 방식
 │   ├── Skills.tsx          # 스택과 실제 쓰는 저장소, 묶음별 별자리 (client)
@@ -41,6 +43,7 @@ src/
 │   └── Footer.tsx
 └── data/
     ├── projects.ts         # 앱·공개 자동화 — 매일 자동 갱신 대상
+    ├── rang.ts             # 랭 전용 섹션 설명(숫자는 projects.ts에서)
     ├── automations.ts      # 비공개 자동화, 예약 시각
     ├── space.ts            # 궤도 색, 섹션 번호
     └── automation-stats.json # 차트 숫자(스크립트가 만듦)
@@ -68,6 +71,17 @@ npm run build
 ```
 
 ## 작업 내역
+
+### 2026-12-22 — 랭 전용 섹션, 자동 갱신 점검
+
+- 랭을 앱 목록에서 빼서 자동화와 앱 사이의 전용 섹션(`02 / RANG`)으로 옮김. 메뉴·항로·첫 화면 궤도의 “목록에서 보기”도 이 섹션으로 연결
+  - 두상 상태 6종 고르기, “내일 오후 3시에 치과 일정 넣어줘” 한마디가 승인 카드를 거쳐 처리되는 과정, 승인 등급 A0~A4, 말하는 예시, 보호 장치, 버전 기록
+  - 소개·숫자·상태는 `projects.ts`에서 읽어 매일 자동 갱신이 그대로 반영됨. `spotlight` 표시를 추가하고 규칙을 `docs/AUTO_UPDATE.md`에 적음
+  - 화면은 Rang 6.0 데모 모드(예시 데이터)에서 새로 찍음. 두상은 Rang 저장소 `docs/shots/chrome`. 머리 스캔 출처(CC BY 3.0) 표기
+- 자동 갱신 점검: 12-13~12-22 매일 실행됨. 저장소 28개를 github.com 공개 페이지에서 받음. `projects.ts`의 숫자를 README 21개와 따로 대조해 모두 일치. AutoDesk는 비공개라 README를 읽을 수 없어 기존 내용 유지
+- 차트 숫자를 11-22~12-21로 갱신
+- AutoDesk 저장소가 비공개라 방문자에게 404가 나던 링크를 뺌(`closed` 표시)
+- 점검: `npx tsc --noEmit`, `npm run lint`, `npm run build` 통과. 로컬 `next start`에서 360·375·768·1024·1440px과 움직임 줄이기 설정으로 가로 넘침·깨진 이미지·끊긴 앵커·글자 대비(4.5:1)·콘솔 오류·메뉴·상태 버튼 확인. 메일 전송은 하지 않음
 
 ### 2026-12-15 — 행성 컨셉 리뉴얼(흰 청사진)
 

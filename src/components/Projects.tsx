@@ -4,8 +4,8 @@ import { StageBar } from './Charts';
 import { AppIcon, Brand, Line } from './Icons';
 import SectionHead from './SectionHead';
 
-// 자동화는 위 섹션에서 보여 주므로 여기서는 뺍니다.
-const apps = building.filter((p) => !p.automation);
+// 자동화와 랭(spotlight)은 위 섹션에서 보여 주므로 여기서는 뺍니다.
+const apps = building.filter((p) => !p.automation && !p.spotlight);
 const review = apps.filter((p) => p.status === 'review');
 const making = apps.filter((p) => p.status !== 'review');
 const past = earlier.filter((p) => !p.automation);
@@ -80,7 +80,7 @@ export default function Projects() {
             meta={`${released.length + apps.length} BODIES`}
           >
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-              지금 출시한 앱은 토스 미니앱 {released.length}개입니다. Google Play 앱은 아직 출시 전입니다.
+              지금 출시한 앱은 토스 미니앱 {released.length}개입니다. Google Play 앱은 아직 출시 전입니다. 랭은 위에서 따로 소개했습니다.
             </p>
           </SectionHead>
           <div data-reveal style={{ '--i': 1 } as React.CSSProperties}>

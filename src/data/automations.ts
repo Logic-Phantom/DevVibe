@@ -166,7 +166,7 @@ const fromProject = (p: Project): AutomationItem => ({
   time: view[p.id]?.time ?? '',
   icon: Boolean(p.icon),
   brand: view[p.id]?.brand ?? 'github',
-  href: p.link?.href ?? repoUrl(p.repo),
+  href: p.link?.href ?? (p.closed ? undefined : repoUrl(p.repo)),
 });
 
 const PUBLISHED = publishers.map((p) => p.id); // 위 카드로 보여 주는 것

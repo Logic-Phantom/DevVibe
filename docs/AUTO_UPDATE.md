@@ -41,6 +41,10 @@
   킵온·우리몫·컷픽은 2026-12-03에 주인이 “검토 중”이라고 확인했습니다. README가 테스트 단계로 남아 있어도 `review`를 `building`으로 내리지 않습니다. 지금 출시한 앱은 토스 미니앱뿐입니다.
 - 스토어 검토 중인 앱은 `building` 배열에 두고 `status: 'review'`로 적습니다.
 - 자동화 저장소에는 `automation: true`를 붙입니다. 붙은 항목은 앱 목록 대신 자동화 섹션에 나옵니다. 기존 표시는 지우지 않습니다.
+- `closed: true`는 비공개 저장소라 링크를 달지 않는다는 표시입니다(지금은 `AutoDesk`, README도 404). 내용은 그대로 두고 표시를 지우지 않습니다.
+- `spotlight: true`가 붙은 항목(지금은 랭 하나)은 앱 목록 대신 전용 섹션에 나옵니다. 표시를 지우지 않습니다.
+  전용 섹션도 `summary`·`facts`·`stack`·`statusNote`를 `projects.ts`에서 읽으므로 평소처럼 이 값만 고치면 됩니다.
+  `src/data/rang.ts`(설명·버전 기록)는 매일 갱신 대상이 아닙니다. README에 새 큰 버전이 나오면 고치지 말고 보고에만 적습니다.
 - 새 저장소는 출시 증거가 없으면 `building`에 추가합니다.
 - 화면과 메타데이터의 개수는 `projects.ts`에서 자동으로 계산하므로 따로 고치지 않습니다.
 - `src/data/automations.ts`와 `src/data/automation-stats.json`은 매일 갱신 대상이 아닙니다(비공개 저장소 내용이라 클라우드에서 읽을 수 없음).

@@ -60,6 +60,23 @@
   color-scheme: dark;
 }
 
+/* 랭 섹션: 랭 앱 화면처럼 검은 바탕에 흑백만 씁니다. */
+.rang {
+  --bg: #000000;
+  --line: #242424;
+  --line-strong: #4a4a4a;
+  --muted: #b0b0b0;
+  --faint: #8c8c8c;
+  --hud: #ffffff;
+  --hud-dim: rgba(255, 255, 255, 0.28);
+  background: var(--bg);
+}
+/* 두상 사진의 잘린 아래쪽을 검은 바탕으로 흘려보냅니다. */
+.rang-face {
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 98%);
+  mask-image: linear-gradient(#000 72%, transparent 98%);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

@@ -5,6 +5,7 @@ import { Brand } from './Icons';
 
 const nav = [
   { href: '#automation', label: '자동화' },
+  { href: '#rang', label: '랭' },
   { href: '#work', label: '앱' },
   { href: '#about', label: '일하는 방식' },
   { href: '#stack', label: '스택' },

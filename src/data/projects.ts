@@ -17,6 +17,8 @@ export interface Project {
   statusNote: string;
   icon?: boolean;
   automation?: boolean; // true면 앱 목록 대신 자동화 섹션에 나옵니다
+  closed?: boolean; // 비공개 저장소. 방문자에게 404가 되므로 저장소 링크를 달지 않습니다
+  spotlight?: boolean; // true면 앱 목록 대신 전용 섹션에 나옵니다(지금은 랭 하나, 설명은 rang.ts)
   link?: { href: string; label: string };
 }
 
@@ -255,6 +257,8 @@ export const building: Project[] = [
     stack: ['React 19', 'three.js', 'Cloudflare Workers'],
     status: 'building',
     statusNote: '배포됨 · 휴대폰 실기기 미확인',
+    spotlight: true,
+    icon: true,
   },
   {
     id: 'issueflow',
@@ -298,6 +302,7 @@ export const building: Project[] = [
     stack: ['Tauri 2', 'React 19', 'Rust'],
     status: 'building',
     statusNote: 'v0.4.1 · macOS 미검증',
+    closed: true,
     automation: true,
     icon: true,
   },
