@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-19 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-22 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -231,6 +231,19 @@ export const building: Project[] = [
     icon: true,
   },
   {
+    id: 'digitalmemory',
+    repo: 'DigitalMemory',
+    name: 'Digital Memory',
+    kind: '사진 속 걷기 기억 공간',
+    platform: '웹',
+    summary:
+      '사진 한 장을 브라우저 안에서 3개 층으로 나누고 앞 물체에 가려졌던 곳을 채워, 스크롤하면 밤 숲길을 걷다 사진 속으로 1인칭으로 들어가게 합니다. 사진은 서버에 저장하지 않습니다.',
+    facts: ['브라우저 안 AI 분석 · 깊이 추정·영역 분할', '사진은 브라우저(IndexedDB)에만 저장', '단위 테스트 29개'],
+    stack: ['TypeScript', 'Three.js', 'Transformers.js'],
+    status: 'building',
+    statusNote: '0.1.0 · 휴대폰 실기기 미확인',
+  },
+  {
     id: 'automatehq',
     repo: 'AutoMateHQ',
     name: 'AI Automation HQ',
@@ -238,7 +251,7 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '여러 GitHub 저장소와 자동화 작업을 한곳에서 감시·운영하고, 매일 오전 8시(한국 시간) 카카오톡 나와의 채팅으로 운영 보고서를 보내는 개인용 관제 시스템입니다.',
-    facts: ['GitHub Actions 실행 폴링', '이상 징후 감지 · 장애 분석 · 복구 Runbook', '테스트 206개 · E2E 26개'],
+    facts: ['GitHub Actions 실행 폴링', '이상 징후 감지 · 장애 분석 · 복구 Runbook', '테스트 209개 · E2E 26개'],
     stack: ['React 19', 'Cloudflare Workers', 'D1'],
     status: 'building',
     statusNote: '개인 운영 중 · 정기 보고서 수신 확인 전',
