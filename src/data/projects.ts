@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-22 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-24 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -239,11 +239,11 @@ export const building: Project[] = [
     id: 'digitalmemory',
     repo: 'DigitalMemory',
     name: 'Digital Memory',
-    kind: '사진 속을 걷는 공간',
+    kind: '개인 기억 보관함',
     platform: '웹',
     summary:
-      '화면을 내리면 밤 숲길을 걷고, 사진에 다가가면 그 장면 속으로 걸어 들어갑니다. 평범한 사진 한 장에 깊이를 더해 만듭니다.',
-    facts: ['사진은 서버에 저장하지 않음'],
+      '사진, 영상, 목소리와 그날의 이야기를 시간순으로 모아 두고 다시 찾아봅니다. 내 사진을 건 전시실을 걷다가 사진을 누르면 그 장면 속으로 들어갑니다.',
+    facts: ['기억은 이 브라우저에만 저장', '암호를 넣어야 열림'],
     stack: ['TypeScript', 'Three.js', 'Transformers.js'],
     status: 'building',
     statusNote: '휴대폰 테스트 전',
@@ -302,7 +302,7 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '매일 아침 07:00에 카드뉴스 하나가 Facebook에 올라가도록 여러 날 치를 미리 만들어 예약합니다. 글은 출처에서 확인한 내용으로만 씁니다.',
-    facts: ['글 주제 25개 · 데이터 주제 42개', '올리기 전에 출처를 다시 확인'],
+    facts: ['글 주제 53개 · 데이터 주제 42개', '올리기 전에 출처를 다시 확인'],
     stack: ['Python', 'Playwright', 'GitHub Actions'],
     status: 'building',
     statusNote: '예약 게시 확인 중',
