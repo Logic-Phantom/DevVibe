@@ -10,7 +10,7 @@ const groups = [
     area: 'AI · 자동화',
     items: [
       { icon: 'claude', name: 'Claude', where: '개발, 예약 작업, 포트폴리오 갱신' },
-      { icon: 'googlegemini', name: 'Gemini', where: '기묘한 기록, IssueFlow, TechLog' },
+      { icon: 'googlegemini', name: 'Gemini', where: '기묘한 기록, IssueFlow, 조랭이, TechLog' },
       { icon: 'githubactions', name: 'GitHub Actions', where: '예약 제작·게시, 백업, 테스트' },
       { icon: 'python', name: 'Python', where: '콘텐츠 제작, 브리핑, 데이터 수집' },
       { icon: 'ffmpeg', name: 'FFmpeg', where: '쇼츠·릴스 영상 제작' },
@@ -34,6 +34,7 @@ const groups = [
       { icon: 'instagram', name: 'Instagram', where: '팩폭선배' },
       { icon: 'threads', name: 'Threads', where: 'IssueFlow' },
       { icon: 'facebook', name: 'Facebook', where: '하루발견' },
+      { icon: 'tiktok', name: 'TikTok', where: '조랭이' },
       { icon: 'kakaotalk', name: '카카오톡', where: '아침 브리핑, 운영 보고서' },
     ],
   },

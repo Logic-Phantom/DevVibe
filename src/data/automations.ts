@@ -113,6 +113,30 @@ export const publishers: Publisher[] = [
     stack: ['Python', 'Playwright', 'World Bank API', 'GitHub Actions'],
   },
   {
+    id: 'imjr',
+    name: '조랭이',
+    channel: 'TikTok',
+    platform: 'tiktok',
+    time: '07:30',
+    summary:
+      '우리 집 강아지 조랭이의 실제 사진을 바탕으로 춤추거나 요리하는 짧은 AI 영상을 매일 하나 만듭니다. 검사를 통과한 영상만 다음 날 아침 07:30에 TikTok에 올라가도록 예약합니다.',
+    steps: [
+      { icon: 'search', label: '장면 고르기' },
+      { icon: 'image', label: '장면 사진' },
+      { icon: 'user-check', label: '닮음 심사' },
+      { icon: 'layers', label: '영상·음악' },
+      { icon: 'shield-check', label: '품질 검사' },
+      { icon: 'file-text', label: '제목·설명' },
+      { icon: 'clock', label: '07:30 예약' },
+    ],
+    facts: [
+      '조랭이와 닮지 않은 영상은 올리지 않음',
+      '최근 30일 안에 쓴 장면은 다시 쓰지 않음',
+      'AI로 만든 영상이라는 표시를 항상 붙임',
+    ],
+    stack: ['Python', 'Gemini', 'FFmpeg', 'GitHub Actions'],
+  },
+  {
     id: 'techlog',
     name: 'TechLog',
     channel: '기술 블로그',
@@ -151,6 +175,7 @@ export interface AutomationItem {
 const view: Record<string, { time: string; brand: string }> = {
   issueflow: { time: '07:00', brand: 'threads' },
   'haru-discovery': { time: '07:00', brand: 'facebook' },
+  imjr: { time: '07:30', brand: 'tiktok' },
   techlog: { time: '00:17', brand: 'gatsby' },
   cloudrepo: { time: '03:30', brand: 'googledrive' },
   automatehq: { time: '08:00', brand: 'cloudflare' },

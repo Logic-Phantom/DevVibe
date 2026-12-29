@@ -310,6 +310,21 @@ export const building: Project[] = [
     icon: true,
   },
   {
+    id: 'imjr',
+    repo: 'ImJR',
+    name: '조랭이',
+    kind: 'TikTok 강아지 AI 영상 자동 게시',
+    platform: '웹',
+    summary:
+      '우리 집 강아지 조랭이의 실제 사진을 바탕으로 춤추거나 요리하는 짧은 AI 영상을 매일 하나 만듭니다. 검사를 통과한 영상만 다음 날 아침 07:30에 TikTok에 올라가도록 예약합니다.',
+    facts: ['최근 30일 안에 쓴 장면은 다시 쓰지 않음', 'AI로 만든 영상이라는 표시를 항상 붙임'],
+    stack: ['Python', 'Gemini', 'FFmpeg', 'GitHub Actions'],
+    status: 'building',
+    statusNote: '첫 예약 게시 확인 중',
+    automation: true,
+    icon: true,
+  },
+  {
     id: 'autodesk',
     repo: 'AutoDesk',
     name: 'AutoDesk',
