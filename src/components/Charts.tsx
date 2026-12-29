@@ -20,14 +20,16 @@ const CHANNEL: Record<string, string> = {
   techlog: 'gatsby',
   issueflow: 'threads',
   'haru-discovery': 'facebook',
+  imjr: 'tiktok',
 };
-// 채널 색은 순서가 아니라 채널에 붙습니다(globals.css의 --c1~--c4).
+// 채널 색은 순서가 아니라 채널에 붙습니다(globals.css의 --c1~--c6).
 const SERIES_COLOR: Record<string, string> = {
   strangerecords: 'var(--c1)',
   factbok: 'var(--c2)',
   techlog: 'var(--c3)',
   issueflow: 'var(--c4)',
   'haru-discovery': 'var(--c5)',
+  imjr: 'var(--c6)',
 };
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -112,11 +114,14 @@ export function PostChart() {
   const [hover, setHover] = useState<number | null>(null);
   const [table, setTable] = useState(false);
 
-  const series = stats.posts.map((s) => {
-    let streak = 0;
-    for (let i = days - 1; i >= 0 && s.counts[i] > 0; i--) streak++;
-    return { id: s.id, name: nameOf(s.id), daily: s.counts, total: sum(s.counts), streak };
-  });
+  // 기간 안에 게시가 없는 채널(막 시작한 자동화)은 뺍니다. 첫 게시가 집계되면 저절로 나옵니다.
+  const series = stats.posts
+    .filter((s) => sum(s.counts) > 0)
+    .map((s) => {
+      let streak = 0;
+      for (let i = days - 1; i >= 0 && s.counts[i] > 0; i--) streak++;
+      return { id: s.id, name: nameOf(s.id), daily: s.counts, total: sum(s.counts), streak };
+    });
   const grand = sum(series.map((s) => s.total));
   const perDay = Array.from({ length: days }, (_, i) => series.filter((s) => s.daily[i] > 0).flatMap((s) => Array(s.daily[i]).fill(s)));
   const peak = Math.max(...perDay.map((d) => d.length));
@@ -210,7 +215,7 @@ export function PostChart() {
       </ul>
 
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-1 text-xs text-muted">
-        <span>칸 하나가 게시물 하나입니다. 하루발견은 예약한 날짜로 셉니다.</span>
+        <span>칸 하나가 게시물 하나입니다. 하루발견과 조랭이는 예약한 날짜로 셉니다.</span>
         <button type="button" onClick={() => setTable((v) => !v)} className="link" aria-expanded={table}>
           {table ? '표 닫기' : '표로 보기'}
         </button>

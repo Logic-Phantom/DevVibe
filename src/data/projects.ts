@@ -312,16 +312,17 @@ export const building: Project[] = [
   {
     id: 'imjr',
     repo: 'ImJR',
-    name: 'ImJR',
-    kind: '반려견 숏폼 자동 제작',
+    name: '조랭이',
+    kind: 'TikTok 강아지 AI 영상 자동 게시',
     platform: '웹',
     summary:
-      '우리 집 강아지 사진을 바탕으로 춤추는 영상과 요리하는 영상을 매일 하나씩 만들어 틱톡에 예약합니다. 사진과 영상은 비공개 저장소에만 둡니다.',
-    facts: ['검수에서 보류된 영상은 올리지 않음', 'AI 제작 표시를 항상 넣음'],
-    stack: ['Python', 'FFmpeg', 'GitHub Actions'],
+      '우리 집 강아지 조랭이의 실제 사진을 바탕으로 춤추거나 요리하는 짧은 AI 영상을 매일 하나 만듭니다. 검사를 통과한 영상만 다음 날 아침 07:30에 TikTok에 올라가도록 예약합니다.',
+    facts: ['최근 30일 안에 쓴 장면은 다시 쓰지 않음', 'AI로 만든 영상이라는 표시를 항상 붙임'],
+    stack: ['Python', 'Gemini', 'FFmpeg', 'GitHub Actions'],
     status: 'building',
-    statusNote: '댄스 영상 완성 · 첫 자동 게시 대기',
+    statusNote: '첫 예약 게시 확인 중',
     automation: true,
+    icon: true,
   },
   {
     id: 'autodesk',

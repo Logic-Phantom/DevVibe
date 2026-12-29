@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 음악에 맞춰 고개를 기울인 크림색 강아지 조랭이. 실제 사진은 비공개라 그림으로 그림 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f8a"/><stop offset="1" stop-color="#e2556f"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#fff"><path d="M392 40l72-18v96a24 19 0 1 1-14-18V56l-44 11v65a24 19 0 1 1-14-18z"/><path d="M58 92v58a17 14 0 1 1-10-13V92z" opacity=".75"/></g>
+  <path d="M96 540c0-92 58-128 150-128s150 36 150 128z" fill="#fff6e6"/>
+  <g transform="translate(0 14) rotate(-8 250 300)">
+    <path d="M250 132c-92 0-142 62-142 146 0 88 62 142 142 142s142-54 142-142c0-84-50-146-142-146z" fill="#fff6e6"/>
+    <path d="M150 168c-58 2-92 58-88 128 2 44 22 74 46 72 34-4 42-66 48-116 4-34 10-58 26-74-8-8-20-10-32-10zM350 168c58 2 92 58 88 128-2 44-22 74-46 72-34-4-42-66-48-116-4-34-10-58-26-74 8-8 20-10 32-10z" fill="#f3d3a8"/>
+    <path d="M206 140c10-24 28-38 44-40-4 10-4 18 0 26 8-10 22-16 36-14-10 8-14 18-12 30z" fill="#fff6e6"/>
+    <circle cx="194" cy="272" r="23" fill="#2a2320"/><circle cx="306" cy="272" r="23" fill="#2a2320"/>
+    <circle cx="202" cy="264" r="8" fill="#fff"/><circle cx="314" cy="264" r="8" fill="#fff"/>
+    <ellipse cx="250" cy="338" rx="58" ry="44" fill="#d9c3ab"/>
+    <path d="M224 312c0-12 12-18 26-18s26 6 26 18-14 24-26 24-26-12-26-24z" fill="#2a2320"/>
+    <path d="M232 354h36v20c0 12-8 20-18 20s-18-8-18-20z" fill="#f2788a"/>
+    <path d="M250 334v14c0 10-10 16-22 16-10 0-18-4-22-10M250 348c0 10 10 16 22 16 10 0 18-4 22-10" fill="none" stroke="#2a2320" stroke-width="8" stroke-linecap="round"/>
+    <path d="M152 420c60 30 136 30 196 0l10 28c-24 14-50 22-78 24l-30 40-30-40c-28-2-54-10-78-24z" fill="#3f8fd6"/>
+  </g>
+</svg>

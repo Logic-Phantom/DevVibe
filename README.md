@@ -12,7 +12,7 @@ AI를 활용하는 개발자 임채명의 포트폴리오입니다. 자동화 �
 - 페이지는 빌드할 때 정적으로 만들어집니다. 앱과 공개 자동화 내용은 `src/data/projects.ts`, 비공개 자동화는 `src/data/automations.ts`, 차트 숫자는 `src/data/automation-stats.json`에서 옵니다.
 - 매일 한 번 클라우드 에이전트(Claude Code 루틴)가 GitHub 저장소 README를 읽고 `projects.ts`를 갱신해 `master`에 푸시하면 Vercel이 다시 배포합니다. 규칙은 [docs/AUTO_UPDATE.md](docs/AUTO_UPDATE.md).
 - 차트는 저장된 기록을 보여 줍니다. 새 숫자로 바꾸려면 `gh`에 로그인한 PC에서 `node scripts/update-automation-stats.mjs`를 실행하고 커밋합니다. 어제까지 30일을 셉니다.
-- 프로젝트 소개 문구는 각 저장소 README에서 옮겨 `src/data/projects.ts`에 둡니다. 앱 아이콘은 각 저장소의 아이콘을 160px WebP로 줄여 `public/apps/<id>.webp`에 둡니다. Digital Memory 아이콘은 이 저장소에서 그렸고 원본은 `assets/icons/digitalmemory.svg`입니다.
+- 프로젝트 소개 문구는 각 저장소 README에서 옮겨 `src/data/projects.ts`에 둡니다. 앱 아이콘은 각 저장소의 아이콘을 160px WebP로 줄여 `public/apps/<id>.webp`에 둡니다. Digital Memory와 조랭이 아이콘은 이 저장소에서 그렸고 원본은 `assets/icons/`에 있습니다.
 - 첫 화면과 맨 아래 지평선은 어두운 우주, 그 사이 섹션은 흰 바탕의 청사진입니다. 첫 화면 궤도의 네 색(`src/data/space.ts`)을 아래 섹션 머리말·작은 행성에도 씁니다.
 - 연락 폼은 `/api/contact`(nodemailer)로 메일을 보냅니다. `NAVER_APP_PASSWORD`(필요하면 `NAVER_USER`) 환경 변수가 필요합니다.
 - `public/sw.js` 서비스 워커와 `public/manifest.json`으로 홈 화면에 추가할 수 있습니다. 페이지는 네트워크 우선이라 내용 갱신에는 캐시 버전을 올릴 필요가 없고, `sw.js` 자체를 바꿀 때만 `CACHE_NAME`을 올립니다.
@@ -68,6 +68,18 @@ npm run build
 ```
 
 ## 작업 내역
+
+### 2026-12-29 — 조랭이(TikTok) 자동화 추가
+
+- 강아지 AI 영상을 만들어 TikTok에 예약하는 [ImJR](https://github.com/Logic-Phantom/ImJR)을 자동화 섹션의 자동 게시 카드로 추가. 첫 화면 궤도, 하루 일정(07:30), 스택(TikTok)에도 나옴
+- 공개 저장소라 `projects.ts`에도 `automation: true`로 넣어 매일 자동 갱신이 README 변화를 따라감
+- 아이콘은 새로 그림(`assets/icons/imjr.svg`). 실제 강아지 사진은 ImJR에서 비공개라 쓰지 않음
+- 차트: 여섯 번째 채널 색 `--c6` 추가. 기간 안에 게시가 없는 채널은 숨기므로, 조랭이는 첫 게시가 집계된 뒤 통계를 갱신하면 나옴
+- 통계 스크립트 수정
+  - 조랭이 게시(ImJR `state` 브랜치)와 `daily.yml` 실행 횟수를 셈
+  - 기묘한 기록의 제작 DB가 암호화되어 스크립트가 멈추던 문제: 채널 공개 피드로 셈. 피드에 없는 앞선 날짜는 저장해 둔 숫자를 이어 씀
+  - IssueFlow 커밋을 100개까지만 읽어 앞쪽 날짜가 빠지던 문제: 끝까지 읽음
+- 차트 숫자를 11-29~12-28로 갱신
 
 ### 2026-12-22 — 설명 글을 쉬운 말로
 
