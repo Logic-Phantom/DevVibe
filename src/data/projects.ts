@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-24 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-29 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -286,8 +286,8 @@ export const building: Project[] = [
     kind: 'Threads 콘텐츠 자동 게시',
     platform: '웹',
     summary:
-      '사회 이슈를 매일 하나 골라 글, 이미지, 카드뉴스, 영상 중 하나로 만들고, 검사를 통과한 것만 Threads에 올립니다.',
-    facts: ['숫자는 한국은행 공식 통계 사용', '글·이미지·카드뉴스·영상 네 가지 형식'],
+      '편이 갈리는 사회 이슈를 매일 하나 골라 투표와 함께 글로 만들고, 검사를 통과한 것만 Threads에 올립니다.',
+    facts: ['숫자는 한국은행 공식 통계 사용', '2026-12-28부터 매일 투표 포함'],
     stack: ['Python', 'FastAPI', 'GitHub Actions'],
     status: 'live',
     statusNote: '매일 07:00 자동 게시 중',
@@ -302,12 +302,26 @@ export const building: Project[] = [
     platform: '웹',
     summary:
       '매일 아침 07:00에 카드뉴스 하나가 Facebook에 올라가도록 여러 날 치를 미리 만들어 예약합니다. 글은 출처에서 확인한 내용으로만 씁니다.',
-    facts: ['글 주제 53개 · 데이터 주제 42개', '올리기 전에 출처를 다시 확인'],
+    facts: ['글 주제 77개 · 데이터 주제 42개', '올리기 전에 출처를 다시 확인'],
     stack: ['Python', 'Playwright', 'GitHub Actions'],
     status: 'building',
     statusNote: '예약 게시 확인 중',
     automation: true,
     icon: true,
+  },
+  {
+    id: 'imjr',
+    repo: 'ImJR',
+    name: 'ImJR',
+    kind: '반려견 숏폼 자동 제작',
+    platform: '웹',
+    summary:
+      '우리 집 강아지 사진을 바탕으로 춤추는 영상과 요리하는 영상을 매일 하나씩 만들어 틱톡에 예약합니다. 사진과 영상은 비공개 저장소에만 둡니다.',
+    facts: ['검수에서 보류된 영상은 올리지 않음', 'AI 제작 표시를 항상 넣음'],
+    stack: ['Python', 'FFmpeg', 'GitHub Actions'],
+    status: 'building',
+    statusNote: '댄스 영상 완성 · 첫 자동 게시 대기',
+    automation: true,
   },
   {
     id: 'autodesk',
