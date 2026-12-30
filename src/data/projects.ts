@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-29 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2026-12-30 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -56,7 +56,7 @@ export const released: Project[] = [
     platform: '토스 미니앱',
     summary:
       '링크를 돌리면 동료들이 가입 없이 예산, 못 먹는 음식, 걸어갈 거리를 고릅니다. 조건에 맞는 주변 식당만 추려 투표로 정합니다.',
-    facts: ['전국 음식점 648,519곳', '내 위치는 휴대폰 밖으로 나가지 않음'],
+    facts: ['전국 음식점 641,783곳', '내 위치는 휴대폰 밖으로 나가지 않음'],
     stack: ['TypeScript', '앱인토스 SDK', 'Supabase'],
     status: 'released',
     statusNote: '2026-11-02 출시',
@@ -320,7 +320,7 @@ export const building: Project[] = [
     facts: ['최근 30일 안에 쓴 장면은 다시 쓰지 않음', 'AI로 만든 영상이라는 표시를 항상 붙임'],
     stack: ['Python', 'Gemini', 'FFmpeg', 'GitHub Actions'],
     status: 'building',
-    statusNote: '첫 예약 게시 확인 중',
+    statusNote: '첫 영상 게시 확인',
     automation: true,
     icon: true,
   },
