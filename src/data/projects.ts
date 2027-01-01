@@ -1,4 +1,4 @@
-// 각 저장소 README(2026-12-30 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
+// 각 저장소 README(2027-01-01 기준)와 본인 확인을 바탕으로 정리한 내용입니다.
 // 새 소식이 생기면 이 파일만 고치면 됩니다. 아이콘은 public/apps/<id>.webp (160px).
 
 export type ProjectStatus = 'released' | 'review' | 'building' | 'live' | 'archived';
@@ -286,8 +286,8 @@ export const building: Project[] = [
     kind: 'Threads 콘텐츠 자동 게시',
     platform: '웹',
     summary:
-      '편이 갈리는 사회 이슈를 매일 하나 골라 투표와 함께 글로 만들고, 검사를 통과한 것만 Threads에 올립니다.',
-    facts: ['숫자는 한국은행 공식 통계 사용', '2026-12-28부터 매일 투표 포함'],
+      '편이 갈리는 사회 이슈를 매일 하나 골라 글로 만들고, 검사를 통과한 것만 Threads에 올립니다. 논쟁이 붙을 만한 날에는 투표를 함께 올립니다.',
+    facts: ['숫자는 한국은행 공식 통계 사용', '2027-01-01부터 투표 글과 사진 글을 섞어 게시'],
     stack: ['Python', 'FastAPI', 'GitHub Actions'],
     status: 'live',
     statusNote: '매일 07:00 자동 게시 중',
