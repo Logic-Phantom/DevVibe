@@ -305,7 +305,7 @@ export const building: Project[] = [
     facts: ['글 주제 77개 · 데이터 주제 42개', '올리기 전에 출처를 다시 확인'],
     stack: ['Python', 'Playwright', 'GitHub Actions'],
     status: 'building',
-    statusNote: '예약 게시 확인 중',
+    statusNote: '예약 게시 확인',
     automation: true,
     icon: true,
   },
